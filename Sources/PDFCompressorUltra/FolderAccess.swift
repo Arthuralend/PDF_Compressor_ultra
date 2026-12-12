@@ -1,4 +1,5 @@
 import AppKit
+import PDFCore
 import Foundation
 
 /// Write access to folders under the App Sandbox (Mac App Store build).

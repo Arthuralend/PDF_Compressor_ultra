@@ -1,4 +1,5 @@
 import AppKit
+import PDFCore
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
