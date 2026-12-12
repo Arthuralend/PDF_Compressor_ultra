@@ -22,7 +22,7 @@ struct MasterView: View {
             header
             Divider()
             if loading {
-                ProgressView("Анализ страниц…").frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView(L("Analyzing pages…")).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let error = error {
                 Text(error).foregroundStyle(.red).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let pdf = pdf {
@@ -45,11 +45,11 @@ struct MasterView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Мастер-режим").font(.headline)
+                Text(L("Master mode")).font(.headline)
                 Text(item.url.lastPathComponent).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
-            Text("Щёлкните по изображению на странице, чтобы не сжимать его")
+            Text(L("Click an image on the page to keep it uncompressed"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -58,19 +58,19 @@ struct MasterView: View {
 
     private var footer: some View {
         HStack(spacing: 10) {
-            Button("Все страницы с изображениями") {
+            Button(L("All pages with images")) {
                 protectedPages = Set(pages.filter { !$0.images.isEmpty }.map(\.index))
             }
-            Button("Снять всё") {
+            Button(L("Clear all")) {
                 protectedPages = []
                 protectedImages = []
                 pageModes = [:]
             }
             Spacer()
             Text(summary).font(.callout).foregroundStyle(.secondary)
-            Button("Отмена") { model.masterFile = nil }
+            Button(L("Cancel")) { model.masterFile = nil }
                 .keyboardShortcut(.cancelAction)
-            Button("Готово") {
+            Button(L("Done")) {
                 model.setProtection(item.id, pages: protectedPages, images: protectedImages, colorModes: pageModes)
                 model.masterFile = nil
             }
@@ -81,10 +81,10 @@ struct MasterView: View {
 
     private var summary: String {
         var parts: [String] = []
-        if !protectedPages.isEmpty { parts.append("страниц: \(protectedPages.count)") }
-        if !protectedImages.isEmpty { parts.append("изображений: \(protectedImages.count)") }
-        var text = parts.isEmpty ? "Сжимается всё" : "Не сжимать — " + parts.joined(separator: ", ")
-        if !pageModes.isEmpty { text += " · свой цвет у страниц: \(pageModes.count)" }
+        if !protectedPages.isEmpty { parts.append(L("pages: %ld", protectedPages.count)) }
+        if !protectedImages.isEmpty { parts.append(L("images: %ld", protectedImages.count)) }
+        var text = parts.isEmpty ? L("Everything is compressed") : L("Keep uncompressed — %@", parts.joined(separator: ", "))
+        if !pageModes.isEmpty { text += " · " + L("pages with own color: %ld", pageModes.count) }
         return text
     }
 
@@ -121,23 +121,23 @@ struct MasterView: View {
             HStack {
                 Button { if selected > 0 { selected -= 1 } } label: { Image(systemName: "chevron.left") }
                     .disabled(selected == 0)
-                Text("Страница \(selected + 1) из \(pdf.pageCount)").font(.callout.monospacedDigit())
+                Text(L("Page %ld of %ld", selected + 1, pdf.pageCount)).font(.callout.monospacedDigit())
                 Button { if selected + 1 < pdf.pageCount { selected += 1 } } label: { Image(systemName: "chevron.right") }
                     .disabled(selected + 1 >= pdf.pageCount)
                 Spacer()
-                Picker("Цвет:", selection: Binding(
+                Picker(L("Color:"), selection: Binding(
                     get: { pageModes[selected] },
                     set: { pageModes[selected] = $0 })) {
-                    Text("как в настройках (\(model.colorMode.title.lowercased()))").tag(ColorMode?.none)
+                    Text(L("as in settings (%@)", model.colorMode.title.lowercased())).tag(ColorMode?.none)
                     ForEach(ColorMode.allCases) { m in Text(m.title).tag(ColorMode?.some(m)) }
                 }
                 .frame(width: 330)
                 if info.images.isEmpty {
-                    Text("Только текст и вектор — сжимается без потерь")
+                    Text(L("Only text and vectors — compressed losslessly"))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 } else {
-                    Toggle("Не сжимать изображения на этой странице", isOn: Binding(
+                    Toggle(L("Do not compress images on this page"), isOn: Binding(
                         get: { protectedPages.contains(selected) },
                         set: { on in
                             if on { protectedPages.insert(selected) } else { protectedPages.remove(selected) }
@@ -154,8 +154,8 @@ struct MasterView: View {
             }
             if !info.images.isEmpty {
                 HStack(spacing: 16) {
-                    legend(color: .orange, text: "будет сжато")
-                    legend(color: .green, text: "не сжимать")
+                    legend(color: .orange, text: L("will be compressed"))
+                    legend(color: .green, text: L("keep uncompressed"))
                     Spacer()
                 }
                 .font(.caption)
@@ -190,7 +190,7 @@ struct MasterView: View {
             let doc = PDFDocument(url: url)
             if let d = doc, d.isLocked { _ = d.unlock(withPassword: password) }
             pdf = doc
-            if doc == nil { error = "Не удалось открыть PDF для просмотра" }
+            if doc == nil { error = L("Could not open the PDF for preview") }
             if let first = p.firstIndex(where: { !$0.images.isEmpty }) { selected = first }
         case .failure(let e):
             error = e.localizedDescription
@@ -232,7 +232,7 @@ private struct PageThumb: View {
             }
             .padding(4)
             .background(RoundedRectangle(cornerRadius: 6).stroke(isSelected ? Color.accentColor : Color.clear, lineWidth: 3))
-            Text((imageCount > 0 ? "\(index + 1) · изобр.: \(imageCount)" : "\(index + 1)")
+            Text((imageCount > 0 ? L("%ld · images: %ld", index + 1, imageCount) : "\(index + 1)")
                  + (mode.map { " · \($0.title.lowercased())" } ?? ""))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
@@ -273,7 +273,7 @@ private struct PageCanvas: View {
                         .fill(color.opacity(on ? 0.22 : 0.08))
                         .overlay(Rectangle().stroke(color, lineWidth: 2))
                         .overlay(alignment: .topLeading) {
-                            Text("\(img.pixelWidth)×\(img.pixelHeight) · \(Int(img.ppi.rounded())) ppi\(on ? " · не сжимать" : "")")
+                            Text(verbatim: "\(img.pixelWidth)×\(img.pixelHeight) · \(Int(img.ppi.rounded())) ppi" + (on ? " · " + L("keep uncompressed") : ""))
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 4).padding(.vertical, 2)
                                 .background(color)
@@ -282,7 +282,7 @@ private struct PageCanvas: View {
                         .frame(width: max(8, r.width * scale), height: max(8, r.height * scale))
                         .offset(x: r.minX * scale, y: (size.height - r.maxY) * scale)
                         .onTapGesture { if !pageProtected { toggle(img.objectNumber) } }
-                        .help(pageProtected ? "Вся страница отмечена «не сжимать»" : "Щёлкните, чтобы переключить")
+                        .help(pageProtected ? L("The whole page is marked “keep uncompressed”") : L("Click to toggle"))
                 }
             }
             .frame(width: w, height: h)

@@ -1,0 +1,153 @@
+%@ · waiting
+%ld B
+%ld KB
+%ld dpi · quality %ld%%
+%ld · images: %ld
+1-bit
+1-bit encoding error
+1-bit image (text scan)
+Add…
+All images → black & white 1-bit, 300 dpi, JBIG2 / CCITT G4 (text scans get 5–20× smaller). Photos become black & white too — for pages with photos choose “Grayscale” or “Color” in master mode.
+All pages with images
+Allow
+Analyzing pages…
+Ascending (click for descending)
+B&W (1-bit)
+B&W 1-bit
+B&W 1-bit: %ld
+CMYK without JPEG (kept lossless)
+Cancel
+Choose
+Choose PDF files or folders
+Choose pages and images that must not be compressed
+Choose…
+Clear
+Clear all
+Click an image on the page to keep it uncompressed
+Click to toggle
+Collecting objects…
+Color
+Color:
+Colors are not changed.
+Compress
+Compressing images and streams: %ld of %ld
+Compression level
+Converting to grayscale…
+Copy report
+Could not open the PDF for preview
+Could not read the file: %@
+Could not save the file: %@
+Descending (click for ascending)
+Do not compress images on this page
+Document catalog is missing
+Done
+Drop PDF files or folders here
+Each file gets a “Pages…” button: mark pages or click images that must stay as they are.
+Encryption is not supported on this platform
+Enter password…
+Everything is compressed
+Files: %ld · %@
+Grayscale
+Image codec
+Image report
+Images, text and vector graphics become gray. Images get about 20–35% smaller.
+Images: %ld, recompressed %ld, downsampled %ld
+In the chosen folder
+JPEG (system)
+JPEG 2000 with embedded transparency
+JPEG channel count does not match the color space
+JPEGli is a modern JPEG encoder from Google: 25–35% smaller at the same quality, opens in any app.
+JPEGli is not built in — the system JPEG encoder was used
+JPEGli is not built into this version — the system JPEG encoder is used.
+Keep uncompressed — %@
+Left unchanged:
+Light
+Manual
+Master mode
+Medium
+Merging duplicates…
+Name
+Name suffix:
+Next to the original
+No access to the folder “%@” — allow access or choose a folder to save to
+No folder selected
+No pages found in the document
+Non-standard PDF security handlers are not supported
+Only text and vectors — compressed losslessly
+Open
+Open PDF…
+Optimal
+Optimal strong
+Options
+Order added
+PDF compression that keeps text and vectors
+Page %ld of %ld
+Pages (%ld)
+Pages with only text and vector graphics stay electronic and are compressed losslessly. On mixed pages only the images are downsampled and recompressed.
+Pages…
+Password
+Preparing…
+Quality
+Reading PDF structure…
+Remove editor data and page thumbnails
+Remove from list
+Resolution
+Result verification failed — the file was not changed
+Saving
+Savings
+Show in Finder
+Show original in Finder
+Show result in Finder
+Size
+Sort:
+Strong
+The PDF file is damaged: document catalog not found
+The PDF file is damaged: no objects found
+The compressed file will be saved without a password.
+The document is password protected
+The file is already optimal — a copy of the original was saved
+The file is not a PDF
+The whole page is marked “keep uncompressed”
+To save compressed files to the folder “%@”, allow access to it (click “Allow”) or choose another folder. The permission is remembered.
+Unsupported PDF encryption version (V=%ld)
+Verifying the result…
+Writing the file…
+Your own resolution and quality
+as in settings (%@)
+color
+color-key mask (kept lossless)
+compression error
+could not decode JPEG
+could not decode JPEG 2000
+could not unpack
+damaged data
+few colors (graphics, kept lossless)
+format %@ (kept as is)
+gray
+images recompressed: %ld of %ld
+images: %ld
+invalid size
+keep uncompressed
+lossless
+lossless (Flate)
+lossless mode
+marked “keep uncompressed”
+mask
+mask (kept lossless)
+no images — lossless compression
+non-standard Decode array
+not drawn directly on pages, already compressed
+not found on pages
+not smaller after downsampling
+or click to choose
+pages with own color: %ld
+pages: %ld
+palette
+resolution already ≤ %ld dpi and compressed as well
+resolution reduced: %ld
+to gray: %ld
+too small
+unchanged: %@
+uncompressed
+unsupported color space
+will be compressed

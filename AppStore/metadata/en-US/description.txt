@@ -1,0 +1,10 @@
+Fantastic PDF compressor makes PDF files smaller without turning pages into pictures. Text stays text: you can still select, copy and search it, and fonts and vector graphics keep their full quality.
+
+• Photos and scans are downsampled to the resolution you choose, based on their real size on the page, and re-encoded with JPEGli — 25–35% smaller than regular JPEG at the same quality.
+• Text, fonts and vector graphics are compressed losslessly; duplicates are merged and unused data is removed.
+• 5 presets from 72 to 300 dpi plus manual resolution and quality.
+• Grayscale mode and 1-bit black & white mode with lossless JBIG2 and CCITT G4 — scanned documents become 5–20× smaller.
+• Master mode: keep chosen pages or images untouched and set the color mode for each page.
+• Batch processing with sorting by name or size, a detailed report for every image, password-protected and damaged PDFs.
+• Everything runs offline on your Mac. Your files never leave your computer.
+• Interface in 16 languages.

@@ -27,10 +27,10 @@ final class StandardSecurity {
     /// Throws `.unsupportedEncryption` or `.encrypted` (wrong/missing password).
     init(encrypt: PDFDict, id: [UInt8], password: String, resolve: (PDFObject) -> PDFObject) throws {
         #if !canImport(CommonCrypto)
-        throw PDFError(.unsupportedEncryption, "Шифрование не поддерживается на этой платформе")
+        throw PDFError(.unsupportedEncryption, L("Encryption is not supported on this platform"))
         #else
         guard resolve(encrypt["Filter"] ?? .null).nameValue == "Standard" else {
-            throw PDFError(.unsupportedEncryption, "Нестандартный обработчик шифрования PDF не поддерживается")
+            throw PDFError(.unsupportedEncryption, L("Non-standard PDF security handlers are not supported"))
         }
         let v = resolve(encrypt["V"] ?? .int(0)).intValue ?? 0
         revision = resolve(encrypt["R"] ?? .int(2)).intValue ?? 2
@@ -67,12 +67,12 @@ final class StandardSecurity {
             streamMethod = method(forFilter: resolve(encrypt["StmF"] ?? .name("Identity")).nameValue)
             stringMethod = method(forFilter: resolve(encrypt["StrF"] ?? .name("Identity")).nameValue)
         default:
-            throw PDFError(.unsupportedEncryption, "Неподдерживаемая версия шифрования PDF (V=\(v))")
+            throw PDFError(.unsupportedEncryption, L("Unsupported PDF encryption version (V=%ld)", v))
         }
 
         if revision >= 5 {
             guard let key = authenticateV5(password) else {
-                throw PDFError(.encrypted, "Документ защищён паролем")
+                throw PDFError(.encrypted, L("The document is password protected"))
             }
             fileKey = key
         } else {
@@ -82,7 +82,7 @@ final class StandardSecurity {
             } else if let key = authenticateOwner(pw) {
                 fileKey = key
             } else {
-                throw PDFError(.encrypted, "Документ защищён паролем")
+                throw PDFError(.encrypted, L("The document is password protected"))
             }
         }
         #endif

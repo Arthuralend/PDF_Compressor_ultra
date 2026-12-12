@@ -1,0 +1,1 @@
+PDF’leri çok daha küçük yapın: fotoğraflar JPEGli ile yeniden kodlanır, metin ve vektörler net ve aranabilir kalır. Taramalar için 1 bit JBIG2 modu. Çevrimdışı çalışır.

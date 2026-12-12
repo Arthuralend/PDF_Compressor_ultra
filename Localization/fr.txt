@@ -1,0 +1,153 @@
+%@ · en attente
+%ld o
+%ld Ko
+%ld dpi · qualité %ld%%
+%ld · images : %ld
+1 bit
+erreur d’encodage 1 bit
+image 1 bit (scan de texte)
+Ajouter…
+Toutes les images → noir et blanc 1 bit, 300 dpi, JBIG2 / CCITT G4 (scans de texte 5 à 20× plus petits). Les photos deviennent aussi noir et blanc — pour les pages avec photos, choisissez « Niveaux de gris » ou « Couleur » en mode expert.
+Toutes les pages avec images
+Autoriser
+Analyse des pages…
+Croissant (cliquez pour décroissant)
+N&B (1 bit)
+N&B 1 bit
+N&B 1 bit : %ld
+CMJN sans JPEG (conservé sans perte)
+Annuler
+Choisir
+Choisissez des fichiers PDF ou des dossiers
+Choisir les pages et images à ne pas compresser
+Choisir…
+Effacer
+Tout désélectionner
+Cliquez sur une image de la page pour ne pas la compresser
+Cliquez pour basculer
+Collecte des objets…
+Couleur
+Couleur :
+Les couleurs ne changent pas.
+Compresser
+Compression des images et des flux : %ld sur %ld
+Niveau de compression
+Conversion en niveaux de gris…
+Copier le rapport
+Impossible d’ouvrir le PDF pour l’aperçu
+Impossible de lire le fichier : %@
+Impossible d’enregistrer le fichier : %@
+Décroissant (cliquez pour croissant)
+Ne pas compresser les images de cette page
+Catalogue du document manquant
+Terminé
+Déposez ici des fichiers PDF ou des dossiers
+Chaque fichier reçoit un bouton « Pages… » : marquez des pages ou cliquez sur les images qui doivent rester telles quelles.
+Le chiffrement n’est pas pris en charge sur cette plateforme
+Saisir le mot de passe…
+Tout est compressé
+Fichiers : %ld · %@
+Niveaux de gris
+Codec d’image
+Rapport des images
+Les images, le texte et les graphiques vectoriels deviennent gris. Les images sont environ 20 à 35 % plus petites.
+Images : %ld, recompressées %ld, réduites %ld
+Dans le dossier choisi
+JPEG (système)
+JPEG 2000 avec transparence intégrée
+le nombre de canaux du JPEG ne correspond pas à l’espace colorimétrique
+JPEGli est un encodeur JPEG moderne de Google : 25 à 35 % plus petit à qualité égale, s’ouvre dans toutes les apps.
+JPEGli n’est pas intégré — l’encodeur JPEG du système a été utilisé
+JPEGli n’est pas intégré à cette version — l’encodeur JPEG du système est utilisé.
+Ne pas compresser — %@
+Laissées inchangées :
+Légère
+Manuelle
+Mode expert
+Moyenne
+Fusion des doublons…
+Par nom
+Suffixe du nom :
+À côté de l’original
+Pas d’accès au dossier « %@ » — autorisez l’accès ou choisissez un dossier d’enregistrement
+Aucun dossier sélectionné
+Aucune page trouvée dans le document
+Les gestionnaires de sécurité PDF non standard ne sont pas pris en charge
+Texte et vecteurs uniquement — compression sans perte
+Ouvrir
+Ouvrir un PDF…
+Optimale
+Optimale forte
+Options
+Ordre d’ajout
+Compression PDF qui préserve le texte et les vecteurs
+Page %ld sur %ld
+Pages (%ld)
+Les pages contenant uniquement du texte et des graphiques vectoriels restent électroniques et sont compressées sans perte. Sur les pages mixtes, seules les images sont réduites et recompressées.
+Pages…
+Mot de passe
+Préparation…
+Qualité
+Lecture de la structure du PDF…
+Supprimer les données d’éditeurs et les vignettes de pages
+Retirer de la liste
+Résolution
+Échec de la vérification du résultat — le fichier n’a pas été modifié
+Enregistrement
+Par gain
+Afficher dans le Finder
+Afficher l’original dans le Finder
+Afficher le résultat dans le Finder
+Par taille
+Trier :
+Forte
+Le fichier PDF est endommagé : catalogue du document introuvable
+Le fichier PDF est endommagé : aucun objet trouvé
+Le fichier compressé sera enregistré sans mot de passe.
+Le document est protégé par un mot de passe
+Le fichier est déjà optimal — une copie de l’original a été enregistrée
+Le fichier n’est pas un PDF
+Toute la page est marquée « ne pas compresser »
+Pour enregistrer les fichiers compressés dans le dossier « %@ », autorisez l’accès (cliquez sur « Autoriser ») ou choisissez un autre dossier. L’autorisation est mémorisée.
+Version de chiffrement PDF non prise en charge (V=%ld)
+Vérification du résultat…
+Écriture du fichier…
+Votre propre résolution et qualité
+comme dans les réglages (%@)
+couleur
+masque par couleur (conservé sans perte)
+erreur de compression
+impossible de décoder le JPEG
+impossible de décoder le JPEG 2000
+impossible de décompresser
+données endommagées
+peu de couleurs (graphique, conservé sans perte)
+format %@ (conservé tel quel)
+gris
+images recompressées : %ld sur %ld
+images : %ld
+taille non valide
+ne pas compresser
+sans perte
+sans perte (Flate)
+mode sans perte
+marqué « ne pas compresser »
+masque
+masque (conservé sans perte)
+pas d’images — compression sans perte
+tableau Decode non standard
+pas dessiné directement sur les pages, déjà compressé
+introuvable sur les pages
+pas plus petit après réduction
+ou cliquez pour choisir
+pages avec couleur propre : %ld
+pages : %ld
+palette
+résolution déjà ≤ %ld dpi et compression équivalente
+résolution réduite : %ld
+en gris : %ld
+trop petite
+inchangée : %@
+non compressé
+espace colorimétrique non pris en charge
+sera compressé

@@ -1,0 +1,1 @@
+pdf,sıkıştır,sıkıştırma,küçült,boyut,jpeg,jbig2,tarama,belge,optimize,dpi,kompresör

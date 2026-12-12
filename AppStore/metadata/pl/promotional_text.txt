@@ -1,0 +1,1 @@
+Zmniejszaj PDF wielokrotnie: zdjęcia są ponownie kodowane przez JPEGli, a tekst i wektory pozostają ostre i przeszukiwalne. Tryb JBIG2 1 bit dla skanów. Bez internetu.

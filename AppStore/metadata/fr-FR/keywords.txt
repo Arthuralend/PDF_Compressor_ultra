@@ -1,0 +1,1 @@
+pdf,compresser,compression,réduire,taille,jpeg,jbig2,scan,document,optimiser,dpi,léger

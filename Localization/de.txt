@@ -1,0 +1,153 @@
+%@ · wartet
+%ld B
+%ld KB
+%ld dpi · Qualität %ld%%
+%ld · Bilder: %ld
+1 Bit
+Fehler bei der 1-Bit-Kodierung
+1-Bit-Bild (Textscan)
+Hinzufügen…
+Alle Bilder → Schwarzweiß 1 Bit, 300 dpi, JBIG2 / CCITT G4 (Textscans 5–20× kleiner). Auch Fotos werden schwarzweiß – wählen Sie für Seiten mit Fotos im Master-Modus „Graustufen“ oder „Farbe“.
+Alle Seiten mit Bildern
+Erlauben
+Seiten werden analysiert…
+Aufsteigend (klicken für absteigend)
+S/W (1 Bit)
+S/W 1 Bit
+S/W 1 Bit: %ld
+CMYK ohne JPEG (verlustfrei beibehalten)
+Abbrechen
+Auswählen
+PDF-Dateien oder Ordner auswählen
+Seiten und Bilder wählen, die nicht komprimiert werden
+Auswählen…
+Leeren
+Alle aufheben
+Klicken Sie auf ein Bild der Seite, um es nicht zu komprimieren
+Zum Umschalten klicken
+Objekte werden gesammelt…
+Farbe
+Farbe:
+Farben bleiben unverändert.
+Komprimieren
+Bilder und Datenströme werden komprimiert: %ld von %ld
+Komprimierungsstufe
+Umwandlung in Graustufen…
+Bericht kopieren
+PDF konnte nicht zur Vorschau geöffnet werden
+Datei konnte nicht gelesen werden: %@
+Datei konnte nicht gesichert werden: %@
+Absteigend (klicken für aufsteigend)
+Bilder auf dieser Seite nicht komprimieren
+Dokumentkatalog fehlt
+Fertig
+PDF-Dateien oder Ordner hierher ziehen
+Jede Datei erhält eine Taste „Seiten…“: Markieren Sie Seiten oder klicken Sie auf Bilder, die unverändert bleiben sollen.
+Verschlüsselung wird auf dieser Plattform nicht unterstützt
+Passwort eingeben…
+Alles wird komprimiert
+Dateien: %ld · %@
+Graustufen
+Bild-Codec
+Bildbericht
+Bilder, Text und Vektorgrafik werden grau. Bilder werden etwa 20–35 % kleiner.
+Bilder: %ld, neu komprimiert %ld, verkleinert %ld
+In den gewählten Ordner
+JPEG (System)
+JPEG 2000 mit eingebetteter Transparenz
+Kanalanzahl des JPEG passt nicht zum Farbraum
+JPEGli ist ein moderner JPEG-Encoder von Google: 25–35 % kleiner bei gleicher Qualität, öffnet sich in jeder App.
+JPEGli ist nicht integriert – der System-JPEG-Encoder wurde verwendet
+JPEGli ist in dieser Version nicht integriert – der System-JPEG-Encoder wird verwendet.
+Nicht komprimieren – %@
+Unverändert gelassen:
+Leicht
+Manuell
+Master-Modus
+Mittel
+Duplikate werden zusammengeführt…
+Nach Name
+Namenszusatz:
+Neben dem Original
+Kein Zugriff auf den Ordner „%@“ – erlauben Sie den Zugriff oder wählen Sie einen Zielordner
+Kein Ordner ausgewählt
+Im Dokument wurden keine Seiten gefunden
+Nicht standardmäßige PDF-Sicherheitshandler werden nicht unterstützt
+Nur Text und Vektoren – verlustfrei komprimiert
+Öffnen
+PDF öffnen…
+Optimal
+Optimal stark
+Optionen
+Reihenfolge des Hinzufügens
+PDF-Komprimierung ohne Verlust von Text und Vektoren
+Seite %ld von %ld
+Seiten (%ld)
+Seiten mit nur Text und Vektorgrafik bleiben elektronisch und werden verlustfrei komprimiert. Auf gemischten Seiten werden nur die Bilder verkleinert und neu komprimiert.
+Seiten…
+Passwort
+Vorbereitung…
+Qualität
+PDF-Struktur wird gelesen…
+Editordaten und Seitenminiaturen entfernen
+Aus der Liste entfernen
+Auflösung
+Prüfung des Ergebnisses fehlgeschlagen – die Datei wurde nicht geändert
+Speichern
+Nach Ersparnis
+Im Finder zeigen
+Original im Finder zeigen
+Ergebnis im Finder zeigen
+Nach Größe
+Sortieren:
+Stark
+Die PDF-Datei ist beschädigt: Dokumentkatalog nicht gefunden
+Die PDF-Datei ist beschädigt: keine Objekte gefunden
+Die komprimierte Datei wird ohne Passwort gesichert.
+Das Dokument ist passwortgeschützt
+Die Datei ist bereits optimal – eine Kopie des Originals wurde gesichert
+Die Datei ist kein PDF
+Die ganze Seite ist als „nicht komprimieren“ markiert
+Um komprimierte Dateien im Ordner „%@“ zu sichern, erlauben Sie den Zugriff (klicken Sie auf „Erlauben“) oder wählen Sie einen anderen Ordner. Die Erlaubnis wird gespeichert.
+Nicht unterstützte PDF-Verschlüsselungsversion (V=%ld)
+Ergebnis wird geprüft…
+Datei wird geschrieben…
+Eigene Auflösung und Qualität
+wie in den Einstellungen (%@)
+Farbe
+Farbschlüsselmaske (verlustfrei beibehalten)
+Komprimierungsfehler
+JPEG konnte nicht dekodiert werden
+JPEG 2000 konnte nicht dekodiert werden
+konnte nicht entpackt werden
+beschädigte Daten
+wenige Farben (Grafik, verlustfrei beibehalten)
+Format %@ (unverändert beibehalten)
+grau
+neu komprimierte Bilder: %ld von %ld
+Bilder: %ld
+ungültige Größe
+nicht komprimieren
+verlustfrei
+verlustfrei (Flate)
+verlustfreier Modus
+als „nicht komprimieren“ markiert
+Maske
+Maske (verlustfrei beibehalten)
+keine Bilder – verlustfreie Komprimierung
+nicht standardmäßiges Decode-Array
+nicht direkt auf Seiten gezeichnet, bereits komprimiert
+auf den Seiten nicht gefunden
+nach dem Verkleinern nicht kleiner
+oder klicken, um auszuwählen
+Seiten mit eigener Farbe: %ld
+Seiten: %ld
+Palette
+Auflösung bereits ≤ %ld dpi und ebenso gut komprimiert
+Auflösung verringert: %ld
+in Graustufen: %ld
+zu klein
+unverändert: %@
+unkomprimiert
+nicht unterstützter Farbraum
+wird komprimiert

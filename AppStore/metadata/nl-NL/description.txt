@@ -1,0 +1,10 @@
+Fantastic PDF compressor maakt pdf-bestanden kleiner zonder pagina’s in afbeeldingen te veranderen. Tekst blijft tekst: je kunt hem nog steeds selecteren, kopiëren en doorzoeken, en lettertypen en vectorafbeeldingen behouden hun volledige kwaliteit.
+
+• Foto’s en scans worden verkleind tot de gekozen resolutie, op basis van hun werkelijke grootte op de pagina, en opnieuw gecodeerd met JPEGli — 25–35% kleiner dan gewone JPEG bij dezelfde kwaliteit.
+• Tekst, lettertypen en vectorafbeeldingen worden verliesvrij gecomprimeerd; duplicaten worden samengevoegd en overbodige gegevens verwijderd.
+• 5 voorinstellingen van 72 tot 300 dpi, plus handmatige resolutie en kwaliteit.
+• Grijswaardenmodus en 1-bit zwart-witmodus met verliesvrije JBIG2 en CCITT G4 — gescande documenten worden 5–20× kleiner.
+• Expertmodus: laat gekozen pagina’s of afbeeldingen ongewijzigd en stel per pagina de kleurmodus in.
+• Batchverwerking met sorteren op naam of grootte, een gedetailleerd rapport per afbeelding, met wachtwoord beveiligde en beschadigde pdf’s.
+• Alles werkt offline op je Mac. Je bestanden verlaten je computer nooit.
+• Interface in 16 talen.

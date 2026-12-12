@@ -1,0 +1,153 @@
+%@ · wacht
+%ld B
+%ld KB
+%ld dpi · kwaliteit %ld%%
+%ld · afbeeldingen: %ld
+1 bit
+fout bij 1-bitcodering
+1-bitafbeelding (tekstscan)
+Voeg toe…
+Alle afbeeldingen → zwart-wit 1 bit, 300 dpi, JBIG2 / CCITT G4 (tekstscans 5–20× kleiner). Ook foto’s worden zwart-wit — kies voor pagina’s met foto’s ‘Grijswaarden’ of ‘Kleur’ in de expertmodus.
+Alle pagina’s met afbeeldingen
+Sta toe
+Pagina’s analyseren…
+Oplopend (klik voor aflopend)
+Z/W (1 bit)
+Z/W 1 bit
+Z/W 1 bit: %ld
+CMYK zonder JPEG (verliesvrij behouden)
+Annuleer
+Kies
+Kies pdf-bestanden of mappen
+Kies pagina’s en afbeeldingen die niet gecomprimeerd mogen worden
+Kies…
+Wis
+Hef alles op
+Klik op een afbeelding op de pagina om die niet te comprimeren
+Klik om te wisselen
+Objecten verzamelen…
+Kleur
+Kleur:
+Kleuren worden niet gewijzigd.
+Comprimeer
+Afbeeldingen en streams comprimeren: %ld van %ld
+Compressieniveau
+Omzetten naar grijswaarden…
+Kopieer rapport
+Kan de pdf niet openen voor voorvertoning
+Kan het bestand niet lezen: %@
+Kan het bestand niet bewaren: %@
+Aflopend (klik voor oplopend)
+Comprimeer afbeeldingen op deze pagina niet
+Documentcatalogus ontbreekt
+Gereed
+Sleep pdf-bestanden of mappen hierheen
+Elk bestand krijgt een knop ‘Pagina’s…’: markeer pagina’s of klik op afbeeldingen die ongewijzigd moeten blijven.
+Versleuteling wordt op dit platform niet ondersteund
+Voer wachtwoord in…
+Alles wordt gecomprimeerd
+Bestanden: %ld · %@
+Grijswaarden
+Afbeeldingscodec
+Afbeeldingsrapport
+Afbeeldingen, tekst en vectorafbeeldingen worden grijs. Afbeeldingen worden ongeveer 20–35% kleiner.
+Afbeeldingen: %ld, opnieuw gecomprimeerd %ld, verkleind %ld
+In de gekozen map
+JPEG (systeem)
+JPEG 2000 met ingebedde transparantie
+aantal kanalen van de JPEG past niet bij de kleurruimte
+JPEGli is een moderne JPEG-encoder van Google: 25–35% kleiner bij dezelfde kwaliteit en opent in elke app.
+JPEGli is niet ingebouwd — de JPEG-encoder van het systeem is gebruikt
+JPEGli is niet ingebouwd in deze versie — de JPEG-encoder van het systeem wordt gebruikt.
+Niet comprimeren — %@
+Ongewijzigd gelaten:
+Licht
+Handmatig
+Expertmodus
+Gemiddeld
+Duplicaten samenvoegen…
+Op naam
+Naamachtervoegsel:
+Naast het origineel
+Geen toegang tot de map ‘%@’ — sta toegang toe of kies een map om in te bewaren
+Geen map gekozen
+Geen pagina’s gevonden in het document
+Niet-standaard pdf-beveiligingshandlers worden niet ondersteund
+Alleen tekst en vectoren — verliesvrij gecomprimeerd
+Open
+Open pdf…
+Optimaal
+Optimaal sterk
+Opties
+Volgorde van toevoegen
+Pdf-compressie die tekst en vectoren behoudt
+Pagina %ld van %ld
+Pagina’s (%ld)
+Pagina’s met alleen tekst en vectorafbeeldingen blijven elektronisch en worden verliesvrij gecomprimeerd. Op gemengde pagina’s worden alleen de afbeeldingen verkleind en opnieuw gecomprimeerd.
+Pagina’s…
+Wachtwoord
+Voorbereiden…
+Kwaliteit
+Pdf-structuur lezen…
+Verwijder editorgegevens en paginaminiaturen
+Verwijder uit lijst
+Resolutie
+Controle van het resultaat mislukt — het bestand is niet gewijzigd
+Bewaren
+Op besparing
+Toon in Finder
+Toon origineel in Finder
+Toon resultaat in Finder
+Op grootte
+Sorteer:
+Sterk
+Het pdf-bestand is beschadigd: documentcatalogus niet gevonden
+Het pdf-bestand is beschadigd: geen objecten gevonden
+Het gecomprimeerde bestand wordt zonder wachtwoord bewaard.
+Het document is beveiligd met een wachtwoord
+Het bestand is al optimaal — er is een kopie van het origineel bewaard
+Het bestand is geen pdf
+De hele pagina is gemarkeerd als ‘niet comprimeren’
+Om gecomprimeerde bestanden in de map ‘%@’ te bewaren, sta je toegang toe (klik op ‘Sta toe’) of kies je een andere map. De toestemming wordt onthouden.
+Niet-ondersteunde pdf-versleutelingsversie (V=%ld)
+Resultaat controleren…
+Bestand schrijven…
+Eigen resolutie en kwaliteit
+zoals in de instellingen (%@)
+kleur
+kleursleutelmasker (verliesvrij behouden)
+compressiefout
+kan JPEG niet decoderen
+kan JPEG 2000 niet decoderen
+kan niet uitpakken
+beschadigde gegevens
+weinig kleuren (afbeelding, verliesvrij behouden)
+formaat %@ (ongewijzigd behouden)
+grijs
+opnieuw gecomprimeerde afbeeldingen: %ld van %ld
+afbeeldingen: %ld
+ongeldige grootte
+niet comprimeren
+verliesvrij
+verliesvrij (Flate)
+verliesvrije modus
+gemarkeerd als ‘niet comprimeren’
+masker
+masker (verliesvrij behouden)
+geen afbeeldingen — verliesvrije compressie
+niet-standaard Decode-array
+niet rechtstreeks op pagina’s getekend, al gecomprimeerd
+niet gevonden op pagina’s
+niet kleiner na verkleinen
+of klik om te kiezen
+pagina’s met eigen kleur: %ld
+pagina’s: %ld
+palet
+resolutie al ≤ %ld dpi en even goed gecomprimeerd
+resolutie verlaagd: %ld
+naar grijs: %ld
+te klein
+ongewijzigd: %@
+ongecomprimeerd
+niet-ondersteunde kleurruimte
+wordt gecomprimeerd

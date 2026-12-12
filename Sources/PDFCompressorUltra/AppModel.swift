@@ -45,11 +45,11 @@ final class AppModel: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .added: return "По порядку добавления"
-            case .name: return "По имени"
-            case .size: return "По размеру"
-            case .saved: return "По экономии"
-            case .manual: return "Вручную"
+            case .added: return L("Order added")
+            case .name: return L("Name")
+            case .size: return L("Size")
+            case .saved: return L("Savings")
+            case .manual: return L("Manual")
             }
         }
     }
@@ -59,8 +59,8 @@ final class AppModel: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .nextToOriginal: return "Рядом с оригиналом"
-            case .folder: return "В выбранную папку"
+            case .nextToOriginal: return L("Next to the original")
+            case .folder: return L("In the chosen folder")
             }
         }
     }
@@ -155,7 +155,7 @@ final class AppModel: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
         panel.allowedContentTypes = [.pdf, .folder]
-        panel.message = "Выберите PDF-файлы или папки"
+        panel.message = L("Choose PDF files or folders")
         if panel.runModal() == .OK { add(urls: panel.urls) }
     }
 
@@ -164,7 +164,7 @@ final class AppModel: ObservableObject {
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
-        panel.prompt = "Выбрать"
+        panel.prompt = L("Choose")
         if panel.runModal() == .OK, let url = panel.url {
             FolderAccess.shared.remember(url)
             outputFolder = url
@@ -289,7 +289,7 @@ final class AppModel: ObservableObject {
                     writable[wanted.path] = .some(FolderAccess.shared.writableFolder(for: wanted))
                 }
                 guard let dirOpt = writable[wanted.path], let dir = dirOpt else {
-                    files[idx].status = .failed("Нет доступа к папке «\(wanted.lastPathComponent)» — разрешите доступ или выберите папку для сохранения")
+                    files[idx].status = .failed(L("No access to the folder “%@” — allow access or choose a folder to save to", wanted.lastPathComponent))
                     continue
                 }
                 let out = outputURL(for: item.url, in: dir)
@@ -299,7 +299,7 @@ final class AppModel: ObservableObject {
                     settings.protectedImages = item.protectedImages
                     settings.pageColorModes = item.pageColorModes
                 }
-                files[idx].status = .working(0, "Подготовка…")
+                files[idx].status = .working(0, L("Preparing…"))
                 let result: Result<CompressionReport, Error> = await Task.detached(priority: .userInitiated) { () -> Result<CompressionReport, Error> in
                     do {
                         let r = try PDFCompressor.compress(input: item.url, output: out, settings: settings,

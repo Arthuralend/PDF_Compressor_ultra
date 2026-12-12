@@ -1,8 +1,8 @@
-# PDF Compressor Ultra
+# Fantastic PDF compressor
 
 <img src="Resources/AppIcon.png" width="128" align="right" alt="icon">
 
-Нативное приложение для macOS (Swift / SwiftUI, Apple Silicon M1 и новее) для сжатия PDF.
+Нативное приложение для macOS (в App Store — «Fantastic PDF compressor 2027», интерфейс на 16 языках) (Swift / SwiftUI, Apple Silicon M1 и новее) для сжатия PDF.
 
 ## Уровни сжатия
 
@@ -79,7 +79,7 @@ brew install cmake
 ./Scripts/build_app.sh
 ```
 
-Готовое приложение: `dist/PDF Compressor Ultra.app` (и zip-архив рядом).
+Готовое приложение: `dist/Fantastic PDF compressor.app` (и zip-архив рядом).
 Скрипт один раз скачивает и собирает jpegli (libjxl v0.11.1) в `Vendor/jpegli`.
 Без cmake можно собрать с системным JPEG-кодером:
 

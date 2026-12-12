@@ -1,0 +1,1 @@
+Rendi i PDF molto più leggeri: le foto vengono ricodificate con JPEGli, testo e vettori restano nitidi e ricercabili. Modalità JBIG2 a 1 bit per le scansioni. Offline.

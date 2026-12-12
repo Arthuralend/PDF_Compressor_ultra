@@ -1,0 +1,1 @@
+Haz tus PDF mucho más ligeros: las fotos se recodifican con JPEGli y el texto y los vectores siguen nítidos y con búsqueda. Modo JBIG2 de 1 bit para escaneos.

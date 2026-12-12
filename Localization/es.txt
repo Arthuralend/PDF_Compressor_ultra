@@ -1,0 +1,153 @@
+%@ · en espera
+%ld B
+%ld KB
+%ld ppp · calidad %ld%%
+%ld · imágenes: %ld
+1 bit
+error de codificación de 1 bit
+imagen de 1 bit (escaneo de texto)
+Añadir…
+Todas las imágenes → blanco y negro de 1 bit, 300 ppp, JBIG2 / CCITT G4 (los escaneos de texto quedan de 5 a 20 veces más pequeños). Las fotos también pasan a blanco y negro: para páginas con fotos elige «Escala de grises» o «Color» en el modo experto.
+Todas las páginas con imágenes
+Permitir
+Analizando páginas…
+Ascendente (clic para descendente)
+B/N (1 bit)
+B/N 1 bit
+B/N 1 bit: %ld
+CMYK sin JPEG (se conserva sin pérdida)
+Cancelar
+Elegir
+Elige archivos PDF o carpetas
+Elegir páginas e imágenes que no se deben comprimir
+Elegir…
+Vaciar
+Quitar todo
+Haz clic en una imagen de la página para no comprimirla
+Haz clic para alternar
+Recopilando objetos…
+Color
+Color:
+Los colores no cambian.
+Comprimir
+Comprimiendo imágenes y flujos: %ld de %ld
+Nivel de compresión
+Convirtiendo a escala de grises…
+Copiar informe
+No se pudo abrir el PDF para la vista previa
+No se pudo leer el archivo: %@
+No se pudo guardar el archivo: %@
+Descendente (clic para ascendente)
+No comprimir las imágenes de esta página
+Falta el catálogo del documento
+Listo
+Arrastra aquí archivos PDF o carpetas
+Cada archivo tendrá un botón «Páginas…»: marca páginas o haz clic en las imágenes que deben quedarse como están.
+El cifrado no es compatible con esta plataforma
+Introducir contraseña…
+Se comprime todo
+Archivos: %ld · %@
+Escala de grises
+Códec de imagen
+Informe de imágenes
+Las imágenes, el texto y los gráficos vectoriales pasan a gris. Las imágenes quedan entre un 20 y un 35 % más pequeñas.
+Imágenes: %ld, recomprimidas %ld, reducidas %ld
+En la carpeta elegida
+JPEG (sistema)
+JPEG 2000 con transparencia incrustada
+el número de canales del JPEG no coincide con el espacio de color
+JPEGli es un codificador JPEG moderno de Google: entre un 25 y un 35 % más pequeño con la misma calidad y se abre en cualquier app.
+JPEGli no está integrado: se usó el codificador JPEG del sistema
+JPEGli no está integrado en esta versión: se usa el codificador JPEG del sistema.
+No comprimir: %@
+Sin cambios:
+Ligera
+Manual
+Modo experto
+Media
+Combinando duplicados…
+Por nombre
+Sufijo del nombre:
+Junto al original
+Sin acceso a la carpeta «%@»: permite el acceso o elige una carpeta para guardar
+Ninguna carpeta seleccionada
+No se encontraron páginas en el documento
+No se admiten controladores de seguridad PDF no estándar
+Solo texto y vectores: compresión sin pérdida
+Abrir
+Abrir PDF…
+Óptima
+Óptima fuerte
+Opciones
+Orden de adición
+Compresión de PDF que conserva el texto y los vectores
+Página %ld de %ld
+Páginas (%ld)
+Las páginas con solo texto y gráficos vectoriales siguen siendo electrónicas y se comprimen sin pérdida. En las páginas mixtas solo se reducen y recomprimen las imágenes.
+Páginas…
+Contraseña
+Preparando…
+Calidad
+Leyendo la estructura del PDF…
+Eliminar datos de editores y miniaturas de páginas
+Quitar de la lista
+Resolución
+Falló la verificación del resultado: el archivo no se modificó
+Guardado
+Por ahorro
+Mostrar en el Finder
+Mostrar el original en el Finder
+Mostrar el resultado en el Finder
+Por tamaño
+Ordenar:
+Fuerte
+El archivo PDF está dañado: no se encontró el catálogo del documento
+El archivo PDF está dañado: no se encontraron objetos
+El archivo comprimido se guardará sin contraseña.
+El documento está protegido con contraseña
+El archivo ya es óptimo: se guardó una copia del original
+El archivo no es un PDF
+Toda la página está marcada como «no comprimir»
+Para guardar los archivos comprimidos en la carpeta «%@», permite el acceso (haz clic en «Permitir») o elige otra carpeta. El permiso se recuerda.
+Versión de cifrado PDF no compatible (V=%ld)
+Verificando el resultado…
+Escribiendo el archivo…
+Resolución y calidad propias
+como en los ajustes (%@)
+color
+máscara de color (se conserva sin pérdida)
+error de compresión
+no se pudo decodificar el JPEG
+no se pudo decodificar el JPEG 2000
+no se pudo desempaquetar
+datos dañados
+pocos colores (gráfico, se conserva sin pérdida)
+formato %@ (se conserva tal cual)
+gris
+imágenes recomprimidas: %ld de %ld
+imágenes: %ld
+tamaño no válido
+no comprimir
+sin pérdida
+sin pérdida (Flate)
+modo sin pérdida
+marcado como «no comprimir»
+máscara
+máscara (se conserva sin pérdida)
+sin imágenes: compresión sin pérdida
+matriz Decode no estándar
+no se dibuja directamente en las páginas, ya comprimida
+no encontrada en las páginas
+no es más pequeña tras reducirla
+o haz clic para elegir
+páginas con color propio: %ld
+páginas: %ld
+paleta
+la resolución ya es ≤ %ld ppp y la compresión es igual de buena
+resolución reducida: %ld
+a gris: %ld
+demasiado pequeña
+sin cambios: %@
+sin comprimir
+espacio de color no compatible
+se comprimirá

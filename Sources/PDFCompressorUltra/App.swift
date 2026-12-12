@@ -28,17 +28,17 @@ struct PDFCompressorUltraApp: App {
     @StateObject private var model = AppModel.shared
 
     var body: some Scene {
-        WindowGroup("PDF Compressor Ultra") {
+        WindowGroup("Fantastic PDF compressor") {
             ContentView(model: model)
         }
         .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {
-                Button("Открыть PDF…") { model.openPanel() }
+                Button(L("Open PDF…")) { model.openPanel() }
                     .keyboardShortcut("o")
             }
             CommandGroup(after: .newItem) {
-                Button("Сжать") { model.compressAll() }
+                Button(L("Compress")) { model.compressAll() }
                     .keyboardShortcut(.return, modifiers: .command)
                     .disabled(model.isProcessing)
             }

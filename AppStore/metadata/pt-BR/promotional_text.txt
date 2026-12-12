@@ -1,0 +1,1 @@
+Deixe seus PDFs muito menores: as fotos são recodificadas com JPEGli e o texto e os vetores continuam nítidos e pesquisáveis. Modo JBIG2 1 bit para digitalizações.

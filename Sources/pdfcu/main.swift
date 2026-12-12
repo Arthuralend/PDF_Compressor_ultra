@@ -4,7 +4,7 @@ import PDFCore
 // Command-line interface: pdfcu input.pdf [options]
 func usage() -> Never {
     print("""
-    PDF Compressor Ultra — командная строка
+    Fantastic PDF compressor — командная строка
 
     Использование: pdfcu <input.pdf> [-o output.pdf] [опции]
 

@@ -16,31 +16,31 @@ public enum PDFCompressor {
         do {
             data = [UInt8](try Data(contentsOf: input, options: .mappedIfSafe))
         } catch {
-            throw PDFError(.io, "Не удалось прочитать файл: \(error.localizedDescription)")
+            throw PDFError(.io, L("Could not read the file: %@", error.localizedDescription))
         }
         let (out, report) = try compress(data: data, settings: settings, password: password, progress: progress)
         do {
             try Data(out).write(to: output, options: .atomic)
         } catch {
-            throw PDFError(.io, "Не удалось сохранить файл: \(error.localizedDescription)")
+            throw PDFError(.io, L("Could not save the file: %@", error.localizedDescription))
         }
         return report
     }
 
     public static func compress(data: [UInt8], settings: CompressionSettings, password: String = "",
                                 progress: Progress? = nil) throws -> ([UInt8], CompressionReport) {
-        progress?(0.02, "Чтение структуры PDF…")
+        progress?(0.02, L("Reading PDF structure…"))
         let doc = try PDFDocumentModel(data: data, password: password)
         let pages = doc.pages()
-        guard !pages.isEmpty else { throw PDFError(.damaged, "В документе не найдено страниц") }
+        guard !pages.isEmpty else { throw PDFError(.damaged, L("No pages found in the document")) }
 
         var report = CompressionReport(originalSize: data.count, compressedSize: data.count, pageCount: pages.count,
                                        pagesWithImages: 0, imagesFound: 0, imagesRecompressed: 0,
                                        imagesDownsampled: 0, streamsOptimized: 0, keptOriginal: false, codecNote: nil)
 
         // 1. Collect every reachable object.
-        progress?(0.06, "Сбор объектов…")
-        guard let rootRef = doc.trailer["Root"]?.refValue else { throw PDFError(.damaged, "Нет каталога документа") }
+        progress?(0.06, L("Collecting objects…"))
+        guard let rootRef = doc.trailer["Root"]?.refValue else { throw PDFError(.damaged, L("Document catalog is missing")) }
         let infoRef = doc.trailer["Info"]?.refValue
         var table: [Int: PDFIndirect] = [:]
         var queue: [Int] = [rootRef.num]
@@ -54,7 +54,7 @@ public enum PDFCompressor {
         }
 
         // 2. Where and how large are images drawn?
-        progress?(0.1, "Анализ страниц…")
+        progress?(0.1, L("Analyzing pages…"))
         let analyzer = ImageUsageAnalyzer(doc: doc)
         analyzer.analyze(pages: pages)
         report.pagesWithImages = analyzer.pagesWithImages
@@ -84,7 +84,7 @@ public enum PDFCompressor {
         }
         // Text and vector graphics of non-color pages become gray.
         if (0..<pages.count).contains(where: { pageMode($0) != .color }) {
-            progress?(0.11, "Перевод в оттенки серого…")
+            progress?(0.11, L("Converting to grayscale…"))
             let converter = ContentGrayConverter(doc: doc)
             for (i, page) in pages.enumerated() where pageMode(i) != .color { converter.convertPage(page) }
             for (num, data) in converter.results {
@@ -116,10 +116,10 @@ public enum PDFCompressor {
             if doc.resolve(s.dict["Type"] ?? .null).nameValue == "Metadata" { continue }
             if isImage && protectedImages.contains(num) {
                 report.imagesFound += 1
-                report.skipped["выбрано «не сжимать»", default: 0] += 1
+                report.skipped[L("marked “keep uncompressed”"), default: 0] += 1
                 let w = doc.resolve(s.dict["Width"] ?? .null).intValue ?? 0
                 let h = doc.resolve(s.dict["Height"] ?? .null).intValue ?? 0
-                report.imageLog.append("#\(num) \(formatName(filters.last)) \(w)×\(h) → без изменений: выбрано «не сжимать»")
+                report.imageLog.append("#\(num) \(formatName(filters.last)) \(w)×\(h) → " + L("unchanged: %@", L("marked “keep uncompressed”")))
                 continue
             }
             if isImage {
@@ -138,7 +138,7 @@ public enum PDFCompressor {
 
         // 4. Process streams in parallel.
         if !ImageCodecs.jpegliAvailable {
-            report.codecNote = "JPEGli не встроен в сборку — использован системный JPEG"
+            report.codecNote = L("JPEGli is not built in — the system JPEG encoder was used")
         }
         let results = UnsafeMutableBufferPointer<JobResult?>.allocate(capacity: jobs.count)
         results.initialize(repeating: nil)
@@ -154,7 +154,7 @@ public enum PDFCompressor {
             let d = done
             lock.unlock()
             if d % 4 == 0 || d == total {
-                progress?(0.12 + 0.76 * Double(d) / Double(total), "Сжатие изображений и потоков: \(d) из \(total)")
+                progress?(0.12 + 0.76 * Double(d) / Double(total), L("Compressing images and streams: %ld of %ld", d, total))
             }
         }
         for i in 0..<jobs.count {
@@ -174,10 +174,10 @@ public enum PDFCompressor {
         }
 
         // 5. Merge duplicates, renumber, write.
-        progress?(0.9, "Объединение дубликатов…")
+        progress?(0.9, L("Merging duplicates…"))
         deduplicate(&table, protected: [rootRef.num, infoRef?.num ?? -1])
 
-        progress?(0.94, "Запись файла…")
+        progress?(0.94, L("Writing the file…"))
         var order: [Int] = []
         var seen = Set<Int>()
         var bfs: [Int] = [rootRef.num]
@@ -208,19 +208,19 @@ public enum PDFCompressor {
                                       fileID: fileID, version: doc.versionString)
 
         // 6. Verify the result can be read back with the same number of pages.
-        progress?(0.98, "Проверка результата…")
+        progress?(0.98, L("Verifying the result…"))
         guard let check = try? PDFDocumentModel(data: out), check.pages().count == pages.count else {
-            throw PDFError(.internalError, "Проверка результата не пройдена — файл не изменён")
+            throw PDFError(.internalError, L("Result verification failed — the file was not changed"))
         }
 
         if out.count >= data.count && !doc.wasEncrypted {
             report.keptOriginal = true
             report.compressedSize = data.count
-            progress?(1, "Готово")
+            progress?(1, L("Done"))
             return (data, report)
         }
         report.compressedSize = out.count
-        progress?(1, "Готово")
+        progress?(1, L("Done"))
         return (out, report)
     }
 
@@ -559,14 +559,14 @@ public enum PDFCompressor {
             return JobResult(num: num, stream: ns, isImage: false, downsampled: false, log: nil, skipReason: nil)
         case .image(let j):
             let outcome = recompressImage(j, settings: settings)
-            let size = { (n: Int) -> String in n >= 1024 ? "\(n / 1024) КБ" : "\(n) Б" }
-            let ppiText = j.ppi.map { "\(Int($0.rounded())) ppi" } ?? "не найдено на страницах"
+            let size = { (n: Int) -> String in n >= 1024 ? L("%ld KB", n / 1024) : L("%ld B", n) }
+            let ppiText = j.ppi.map { "\(Int($0.rounded())) ppi" } ?? L("not found on pages")
             let colorText: String
             switch j.color {
-            case .some(.indexed): colorText = "палитра"
-            case .some(let c): colorText = c.outputComponents == 1 ? (j.bpc == 1 ? "1 бит" : "серый")
-                                         : (c.outputComponents == 4 ? "CMYK" : "цвет")
-            case .none: colorText = j.imageMask ? "маска" : ""
+            case .some(.indexed): colorText = L("palette")
+            case .some(let c): colorText = c.outputComponents == 1 ? (j.bpc == 1 ? L("1-bit") : L("gray"))
+                                         : (c.outputComponents == 4 ? "CMYK" : L("color"))
+            case .none: colorText = j.imageMask ? L("mask") : ""
             }
             let before = "\(formatName(j.filters.last))\(colorText.isEmpty ? "" : " \(colorText)") \(j.width)×\(j.height), "
                 + "\(ppiText), \(size(j.stream.data.count))"
@@ -578,15 +578,15 @@ public enum PDFCompressor {
                 let nw = d?.int("Width") ?? j.width, nh = d?.int("Height") ?? j.height
                 var outFormat: String
                 switch d?.name("Filter") {
-                case "DCTDecode": outFormat = ImageCodecs.jpegliAvailable ? "JPEGli" : "JPEG (системный)"
+                case "DCTDecode": outFormat = ImageCodecs.jpegliAvailable ? "JPEGli" : L("JPEG (system)")
                 case "JBIG2Decode": outFormat = "JBIG2"
                 case "CCITTFaxDecode": outFormat = "CCITT G4"
-                default: outFormat = "без потерь (Flate)"
+                default: outFormat = L("lossless (Flate)")
                 }
                 switch r.conversion {
-                case .some(.bilevel): outFormat += " ч/б 1 бит"
-                case .some(.grayscale): outFormat += " серый"
-                default: if !colorText.isEmpty && colorText != "палитра" { outFormat += " \(colorText)" }
+                case .some(.bilevel): outFormat += " " + L("B&W 1-bit")
+                case .some(.grayscale): outFormat += " " + L("gray")
+                default: if !colorText.isEmpty && colorText != L("palette") { outFormat += " \(colorText)" }
                 }
                 let outPPI = j.ppi.map { " \(Int(($0 * Double(nw) / Double(max(1, j.width))).rounded())) ppi," } ?? ""
                 let q = d?.name("Filter") == "DCTDecode" ? " q\(settings.quality)," : ""
@@ -600,7 +600,7 @@ public enum PDFCompressor {
                 }
                 let ns = optimizeLossless(j.stream, filters: j.filters, parms: j.parms, imageInfo: info)
                 return JobResult(num: j.num, stream: ns, isImage: false, downsampled: false,
-                                 log: "\(head) → без изменений: \(reason.text)", skipReason: reason.text)
+                                 log: "\(head) → " + L("unchanged: %@", reason.text), skipReason: reason.text)
             }
         }
     }
@@ -612,8 +612,8 @@ public enum PDFCompressor {
         case "JPXDecode": return "JPEG 2000"
         case "JBIG2Decode": return "JBIG2"
         case "CCITTFaxDecode": return "CCITT"
-        case "FlateDecode", "LZWDecode", "RunLengthDecode": return "без потерь"
-        case nil: return "без сжатия"
+        case "FlateDecode", "LZWDecode", "RunLengthDecode": return L("lossless")
+        case nil: return L("uncompressed")
         default: return filter!.replacingOccurrences(of: "Decode", with: "")
         }
     }
@@ -673,18 +673,18 @@ public enum PDFCompressor {
     }
 
     static func recompressImage(_ j: ImageJob, settings: CompressionSettings) -> Result<JobResult, SkipReason> {
-        guard j.width > 0, j.height > 0 else { return .failure(SkipReason("неверный размер")) }
-        if j.imageMask || j.isMask { return .failure(SkipReason("маска (сохраняется без потерь)")) }
-        if j.colorKeyMask { return .failure(SkipReason("маска по цвету (сохраняется без потерь)")) }
-        if j.smaskInData { return .failure(SkipReason("JPEG 2000 со встроенной прозрачностью")) }
+        guard j.width > 0, j.height > 0 else { return .failure(SkipReason(L("invalid size"))) }
+        if j.imageMask || j.isMask { return .failure(SkipReason(L("mask (kept lossless)"))) }
+        if j.colorKeyMask { return .failure(SkipReason(L("color-key mask (kept lossless)"))) }
+        if j.smaskInData { return .failure(SkipReason(L("JPEG 2000 with embedded transparency"))) }
         let needsResample = !j.hasMatte && (j.targetWidth < j.width || j.targetHeight < j.height)
         let wantsGray = j.colorMode != .color && j.grayConvertible && !j.hasMatte
-        if !settings.lossyImages && !needsResample && !wantsGray { return .failure(SkipReason("режим без потерь")) }
+        if !settings.lossyImages && !needsResample && !wantsGray { return .failure(SkipReason(L("lossless mode"))) }
         let dec: DecodedStream
         do {
             dec = try Filters.decode(j.stream.data, filters: j.filters, parms: j.parms, resolve: { $0 })
         } catch {
-            return .failure(SkipReason("повреждённые данные"))
+            return .failure(SkipReason(L("damaged data")))
         }
 
         var raster: Raster
@@ -694,11 +694,11 @@ public enum PDFCompressor {
         var paletteSize = Int.max
         let rest = dec.remainingFilters
         if rest.isEmpty {
-            guard let c = j.color else { return .failure(SkipReason("неподдерживаемое цветовое пространство")) }
-            if j.bpc == 1, !c.isIndexed { return .failure(SkipReason("1-битное изображение (скан текста)")) }
-            if c.isIndexed && !j.defaultDecode { return .failure(SkipReason("нестандартный Decode")) }
+            guard let c = j.color else { return .failure(SkipReason(L("unsupported color space"))) }
+            if j.bpc == 1, !c.isIndexed { return .failure(SkipReason(L("1-bit image (text scan)"))) }
+            if c.isIndexed && !j.defaultDecode { return .failure(SkipReason(L("non-standard Decode array"))) }
             guard let r = unpack(dec.data, width: j.width, height: j.height, bpc: j.bpc, color: c) else {
-                return .failure(SkipReason("не удалось распаковать"))
+                return .failure(SkipReason(L("could not unpack")))
             }
             raster = r
             colorObject = c.outputObject
@@ -708,7 +708,7 @@ public enum PDFCompressor {
             var ct: Int? = nil
             if let p = dec.remainingParms.first?.dictValue { ct = p.int("ColorTransform") }
             guard let decoded = ImageCodecs.decodeJPEG(dec.data, colorTransform: ct) else {
-                return .failure(SkipReason("не удалось декодировать JPEG"))
+                return .failure(SkipReason(L("could not decode JPEG")))
             }
             let r = decoded.0
             raster = r
@@ -716,16 +716,16 @@ public enum PDFCompressor {
             keepDecode = true
             if let c = j.color {
                 guard !c.isIndexed, c.outputComponents == r.components else {
-                    return .failure(SkipReason("число каналов JPEG не совпадает с цветовым пространством"))
+                    return .failure(SkipReason(L("JPEG channel count does not match the color space")))
                 }
                 colorObject = c.outputObject
             } else if j.stream.dict["ColorSpace"] == nil {
                 colorObject = .name(r.components == 1 ? "DeviceGray" : (r.components == 3 ? "DeviceRGB" : "DeviceCMYK"))
             } else {
-                return .failure(SkipReason("неподдерживаемое цветовое пространство"))
+                return .failure(SkipReason(L("unsupported color space")))
             }
         } else if rest == ["JPXDecode"] {
-            guard let r = ImageCodecs.decodeJPX(dec.data) else { return .failure(SkipReason("не удалось декодировать JPEG 2000")) }
+            guard let r = ImageCodecs.decodeJPX(dec.data) else { return .failure(SkipReason(L("could not decode JPEG 2000"))) }
             raster = r
             if let c = j.color, !c.isIndexed, c.outputComponents == r.components {
                 colorObject = c.outputObject
@@ -733,7 +733,7 @@ public enum PDFCompressor {
                 colorObject = .name(r.components == 1 ? "DeviceGray" : "DeviceRGB")
             }
         } else {
-            return .failure(SkipReason("формат \(rest.joined(separator: "+")) (сохраняется как есть)"))
+            return .failure(SkipReason(L("format %@ (kept as is)", rest.joined(separator: "+"))))
         }
 
         // Color modes: gray, or 1-bit black & white (CCITT G4) for text-like images.
@@ -751,7 +751,7 @@ public enum PDFCompressor {
                 case let (j?, c?): useJBIG2 = j.count < c.count
                 case (.some, nil): useJBIG2 = true
                 case (nil, .some): useJBIG2 = false
-                case (nil, nil): return .failure(SkipReason("ошибка кодирования 1 бит"))
+                case (nil, nil): return .failure(SkipReason(L("1-bit encoding error")))
                 }
                 var d = j.stream.dict
                 d.remove("Filter", "DecodeParms", "DP", "Length", "DL", "SMaskInData", "Decode", "Intent")
@@ -798,26 +798,26 @@ public enum PDFCompressor {
         }
         if encoded == nil {
             guard downsampled || converted != nil else {
-                if !settings.lossyImages { return .failure(SkipReason("режим без потерь")) }
-                if paletteSize <= 64 { return .failure(SkipReason("мало цветов (графика, сохраняется без потерь)")) }
-                if !cmykOK { return .failure(SkipReason("CMYK без JPEG (сохраняется без потерь)")) }
-                return .failure(SkipReason("слишком маленькое"))
+                if !settings.lossyImages { return .failure(SkipReason(L("lossless mode"))) }
+                if paletteSize <= 64 { return .failure(SkipReason(L("few colors (graphics, kept lossless)"))) }
+                if !cmykOK { return .failure(SkipReason(L("CMYK without JPEG (kept lossless)"))) }
+                return .failure(SkipReason(L("too small")))
             }
             let rowLen = raster.width * raster.components
             let predicted = Filters.pngPredict(raster.pixels, rowLen: rowLen, bpp: raster.components)
-            guard let z = Zlib.deflate(predicted) else { return .failure(SkipReason("ошибка сжатия")) }
+            guard let z = Zlib.deflate(predicted) else { return .failure(SkipReason(L("compression error"))) }
             encoded = z
             filter = "FlateDecode"
             parms = .dict(PDFDict([("Predictor", .int(15)), ("Colors", .int(raster.components)),
                                    ("BitsPerComponent", .int(8)), ("Columns", .int(raster.width))]))
         }
-        guard let data = encoded else { return .failure(SkipReason("ошибка сжатия")) }
+        guard let data = encoded else { return .failure(SkipReason(L("compression error"))) }
         // Without downsampling keep the original unless we gain at least 5 %.
         let limit = converted != nil ? Double.infinity : (downsampled ? 1.0 : 0.95)
         guard Double(data.count) < Double(j.stream.data.count) * limit else {
-            if downsampled { return .failure(SkipReason("после уменьшения файл не стал меньше")) }
-            if !j.placed { return .failure(SkipReason("не нарисовано на страницах напрямую, уже сжато")) }
-            return .failure(SkipReason("разрешение уже ≤ \(settings.dpi) dpi и сжато не хуже"))
+            if downsampled { return .failure(SkipReason(L("not smaller after downsampling"))) }
+            if !j.placed { return .failure(SkipReason(L("not drawn directly on pages, already compressed"))) }
+            return .failure(SkipReason(L("resolution already ≤ %ld dpi and compressed as well", settings.dpi)))
         }
 
         var d = j.stream.dict

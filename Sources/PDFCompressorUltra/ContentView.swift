@@ -47,15 +47,15 @@ struct SettingsPanel: View {
                         .resizable()
                         .frame(width: 52, height: 52)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("PDF Compressor Ultra")
+                        Text("Fantastic PDF compressor")
                             .font(.title3.weight(.bold))
-                        Text("Сжатие PDF без потери текста и векторов")
+                        Text(L("PDF compression that keeps text and vectors"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                section("Уровень сжатия") {
+                section(L("Compression level")) {
                     VStack(spacing: 6) {
                         ForEach(CompressionPreset.allCases) { p in
                             PresetRow(preset: p, selected: model.preset == p) { model.preset = p }
@@ -64,9 +64,9 @@ struct SettingsPanel: View {
                     }
                     if model.preset == .manual {
                         VStack(alignment: .leading, spacing: 10) {
-                            LabeledSlider(title: "Разрешение", value: $model.manualDPI, range: 36...600, step: 1,
+                            LabeledSlider(title: L("Resolution"), value: $model.manualDPI, range: 36...600, step: 1,
                                           format: { "\(Int($0)) dpi" })
-                            LabeledSlider(title: "Качество", value: $model.manualQuality, range: 10...100, step: 1,
+                            LabeledSlider(title: L("Quality"), value: $model.manualQuality, range: 10...100, step: 1,
                                           format: { "\(Int($0)) %" })
                         }
                         .padding(12)
@@ -75,7 +75,7 @@ struct SettingsPanel: View {
                     }
                 }
 
-                section("Цвет") {
+                section(L("Color")) {
                     Picker("", selection: $model.colorMode) {
                         ForEach(ColorMode.allCases) { m in Text(m.title).tag(m) }
                     }
@@ -88,32 +88,32 @@ struct SettingsPanel: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                section("Кодек изображений") {
+                section(L("Image codec")) {
                     Text(codecHint)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                section("Мастер-режим") {
-                    Toggle("Выбирать страницы и изображения, которые не сжимать", isOn: $model.masterMode)
+                section(L("Master mode")) {
+                    Toggle(L("Choose pages and images that must not be compressed"), isOn: $model.masterMode)
                         .toggleStyle(.switch)
                         .disabled(model.isProcessing)
                     if model.masterMode {
-                        Text("У каждого файла появится кнопка «Страницы…»: отметьте страницы или щёлкните по изображениям, которые нужно оставить как есть.")
+                        Text(L("Each file gets a “Pages…” button: mark pages or click images that must stay as they are."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
 
-                section("Дополнительно") {
-                    Toggle("Удалять служебные данные редакторов и миниатюры страниц", isOn: $model.removeEditorData)
+                section(L("Options")) {
+                    Toggle(L("Remove editor data and page thumbnails"), isOn: $model.removeEditorData)
                         .toggleStyle(.checkbox)
                         .disabled(model.isProcessing)
                 }
 
-                section("Сохранение") {
+                section(L("Saving")) {
                     Picker("", selection: $model.outputMode) {
                         ForEach(AppModel.OutputMode.allCases) { m in Text(m.title).tag(m) }
                     }
@@ -121,17 +121,17 @@ struct SettingsPanel: View {
                     .labelsHidden()
                     if model.outputMode == .folder {
                         HStack {
-                            Text(model.outputFolder?.path ?? "Папка не выбрана")
+                            Text(model.outputFolder?.path ?? L("No folder selected"))
                                 .font(.caption)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                                 .foregroundStyle(.secondary)
                             Spacer()
-                            Button("Выбрать…") { model.chooseOutputFolder() }
+                            Button(L("Choose…")) { model.chooseOutputFolder() }
                         }
                     }
                     HStack {
-                        Text("Суффикс имени:")
+                        Text(L("Name suffix:"))
                         TextField("_compressed", text: $model.suffix)
                             .textFieldStyle(.roundedBorder)
                             .frame(width: 130)
@@ -140,7 +140,7 @@ struct SettingsPanel: View {
                 }
                 .disabled(model.isProcessing)
 
-                Text("Страницы, где есть только текст и векторная графика, остаются электронными: сжимаются без потерь. На смешанных страницах уменьшаются и пересжимаются только изображения.")
+                Text(L("Pages with only text and vector graphics stay electronic and are compressed losslessly. On mixed pages only the images are downsampled and recompressed."))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -153,18 +153,18 @@ struct SettingsPanel: View {
     private var colorHint: String {
         switch model.colorMode {
         case .color:
-            return "Цвета не меняются."
+            return L("Colors are not changed.")
         case .grayscale:
-            return "Изображения, текст и векторная графика становятся серыми. Изображения — примерно на 20–35% меньше."
+            return L("Images, text and vector graphics become gray. Images get about 20–35% smaller.")
         case .bilevel:
-            return "Все изображения → чёрно-белые 1 бит, 300 dpi, JBIG2 / CCITT G4 (для сканов текста в 5–20 раз меньше). Фотографии тоже станут чёрно-белыми — для страниц с фото в мастер-режиме можно выбрать «Оттенки серого» или «Цвет»."
+            return L("All images → black & white 1-bit, 300 dpi, JBIG2 / CCITT G4 (text scans get 5–20× smaller). Photos become black & white too — for pages with photos choose “Grayscale” or “Color” in master mode.")
         }
     }
 
     private var codecHint: String {
         model.jpegliBuiltIn
-            ? "JPEGli — современный кодер JPEG от Google: на 25–35% меньше при том же качестве, открывается в любой программе."
-            : "JPEGli не встроен в эту сборку — используется системный JPEG."
+            ? L("JPEGli is a modern JPEG encoder from Google: 25–35% smaller at the same quality, opens in any app.")
+            : L("JPEGli is not built into this version — the system JPEG encoder is used.")
     }
 
     @ViewBuilder
@@ -212,8 +212,8 @@ struct PresetRow: View {
     }
 
     private var detail: String {
-        if let v = preset.values { return "\(v.dpi) точек на дюйм · качество \(v.quality)%" }
-        return "Свои разрешение и качество"
+        if let v = preset.values { return L("%ld dpi · quality %ld%%", v.dpi, v.quality) }
+        return L("Your own resolution and quality")
     }
 }
 
@@ -276,9 +276,9 @@ struct FilesPanel: View {
                 Image(systemName: "arrow.down.doc")
                     .font(.system(size: 54, weight: .light))
                     .foregroundStyle(dropTargeted ? Color.accentColor : Color.secondary)
-                Text("Перетащите PDF-файлы или папки сюда")
+                Text(L("Drop PDF files or folders here"))
                     .font(.title3.weight(.medium))
-                Text("или нажмите, чтобы выбрать")
+                Text(L("or click to choose"))
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -295,11 +295,11 @@ struct FilesPanel: View {
 
     private var sortBar: some View {
         HStack(spacing: 10) {
-            Text("Файлов: \(model.files.count) · \(bytes(model.files.reduce(0) { $0 + $1.originalSize }))")
+            Text(L("Files: %ld · %@", model.files.count, bytes(model.files.reduce(0) { $0 + $1.originalSize })))
                 .font(.callout)
                 .foregroundStyle(.secondary)
             Spacer()
-            Picker("Сортировка:", selection: $model.sortKey) {
+            Picker(L("Sort:"), selection: $model.sortKey) {
                 ForEach(AppModel.SortKey.allCases) { k in Text(k.title).tag(k) }
             }
             .pickerStyle(.menu)
@@ -309,7 +309,7 @@ struct FilesPanel: View {
             } label: {
                 Image(systemName: model.sortAscending ? "arrow.up" : "arrow.down")
             }
-            .help(model.sortAscending ? "По возрастанию (нажмите — по убыванию)" : "По убыванию (нажмите — по возрастанию)")
+            .help(model.sortAscending ? L("Ascending (click for descending)") : L("Descending (click for ascending)"))
             .disabled(model.sortKey == .manual)
         }
         .padding(.horizontal, 12)
@@ -318,9 +318,9 @@ struct FilesPanel: View {
 
     private var bottomBar: some View {
         HStack(spacing: 12) {
-            Button { model.openPanel() } label: { Label("Добавить…", systemImage: "plus") }
+            Button { model.openPanel() } label: { Label(L("Add…"), systemImage: "plus") }
                 .disabled(model.isProcessing)
-            Button("Очистить") { model.clear() }
+            Button(L("Clear")) { model.clear() }
                 .disabled(model.isProcessing || model.files.isEmpty)
             Spacer()
             if model.totalOriginal > 0 {
@@ -335,7 +335,7 @@ struct FilesPanel: View {
             Button {
                 model.compressAll()
             } label: {
-                Text("Сжать").frame(minWidth: 90)
+                Text(L("Compress")).frame(minWidth: 90)
             }
             .keyboardShortcut(.defaultAction)
             .controlSize(.large)
@@ -390,19 +390,19 @@ struct FileRow: View {
         }
         .padding(.vertical, 4)
         .contextMenu {
-            Button("Показать оригинал в Finder") { model.reveal(item.url) }
+            Button(L("Show original in Finder")) { model.reveal(item.url) }
             if case .done(_, let out) = item.status {
-                Button("Показать результат в Finder") { model.reveal(out) }
+                Button(L("Show result in Finder")) { model.reveal(out) }
             }
             Divider()
-            Button("Убрать из списка") { model.remove(item.id) }
+            Button(L("Remove from list")) { model.remove(item.id) }
         }
     }
 
     @ViewBuilder private var status: some View {
         switch item.status {
         case .pending:
-            Text("\(bytes(item.originalSize)) · ожидает").font(.caption).foregroundStyle(.secondary)
+            Text(L("%@ · waiting", bytes(item.originalSize))).font(.caption).foregroundStyle(.secondary)
         case .working(let f, let msg):
             VStack(alignment: .leading, spacing: 2) {
                 ProgressView(value: f).progressViewStyle(.linear)
@@ -420,21 +420,21 @@ struct FileRow: View {
         case .failed(let msg):
             Text(msg).font(.caption).foregroundStyle(.red).lineLimit(2)
         case .needsPassword:
-            Text("Документ защищён паролем").font(.caption).foregroundStyle(.orange)
+            Text(L("The document is password protected")).font(.caption).foregroundStyle(.orange)
         }
     }
 
     private func detail(_ r: CompressionReport) -> String {
-        if r.keptOriginal { return "Файл уже оптимален — сохранена копия оригинала" }
-        var parts = ["стр.: \(r.pageCount)"]
+        if r.keptOriginal { return L("The file is already optimal — a copy of the original was saved") }
+        var parts = [L("pages: %ld", r.pageCount)]
         if r.imagesFound > 0 {
-            parts.append("изображений пересжато: \(r.imagesRecompressed) из \(r.imagesFound)")
+            parts.append(L("images recompressed: %ld of %ld", r.imagesRecompressed, r.imagesFound))
         } else {
-            parts.append("без изображений — сжатие без потерь")
+            parts.append(L("no images — lossless compression"))
         }
-        if r.imagesDownsampled > 0 { parts.append("уменьшено разрешение: \(r.imagesDownsampled)") }
-        if r.imagesToBilevel > 0 { parts.append("ч/б 1 бит: \(r.imagesToBilevel)") }
-        if r.imagesToGray > 0 { parts.append("в серое: \(r.imagesToGray)") }
+        if r.imagesDownsampled > 0 { parts.append(L("resolution reduced: %ld", r.imagesDownsampled)) }
+        if r.imagesToBilevel > 0 { parts.append(L("B&W 1-bit: %ld", r.imagesToBilevel)) }
+        if r.imagesToGray > 0 { parts.append(L("to gray: %ld", r.imagesToGray)) }
         if let n = r.codecNote { parts.append(n) }
         return parts.joined(separator: " · ")
     }
@@ -445,7 +445,7 @@ struct FileRow: View {
                 Button {
                     model.masterFile = item.id
                 } label: {
-                    Label(item.protectedCount > 0 ? "Страницы (\(item.protectedCount))" : "Страницы…",
+                    Label(item.protectedCount > 0 ? L("Pages (%ld)", item.protectedCount) : L("Pages…"),
                           systemImage: "rectangle.and.hand.point.up.left")
                 }
                 .disabled(model.isProcessing)
@@ -466,10 +466,10 @@ struct FileRow: View {
                 }
                 Button { model.reveal(out) } label: { Image(systemName: "magnifyingglass") }
                     .buttonStyle(.borderless)
-                    .help("Показать в Finder")
+                    .help(L("Show in Finder"))
             }
         case .needsPassword:
-            Button("Ввести пароль…") { model.passwordRequest = item.id }
+            Button(L("Enter password…")) { model.passwordRequest = item.id }
         case .working:
             EmptyView()
         default:
@@ -488,20 +488,20 @@ struct PasswordSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label("Документ защищён паролем", systemImage: "lock.fill").font(.headline)
+            Label(L("The document is password protected"), systemImage: "lock.fill").font(.headline)
             Text(model.files.first(where: { $0.id == fileID })?.url.lastPathComponent ?? "")
                 .foregroundStyle(.secondary)
-            SecureField("Пароль", text: $password)
+            SecureField(L("Password"), text: $password)
                 .textFieldStyle(.roundedBorder)
                 .onSubmit { submit() }
-            Text("Сжатый файл будет сохранён без пароля.")
+            Text(L("The compressed file will be saved without a password."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
             HStack {
                 Spacer()
-                Button("Отмена") { model.passwordRequest = nil }
+                Button(L("Cancel")) { model.passwordRequest = nil }
                     .keyboardShortcut(.cancelAction)
-                Button("Открыть") { submit() }
+                Button(L("Open")) { submit() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(password.isEmpty)
             }
@@ -523,16 +523,16 @@ struct ImageReportButton: View {
     var body: some View {
         Button { shown.toggle() } label: { Image(systemName: "info.circle") }
             .buttonStyle(.borderless)
-            .help("Отчёт по изображениям")
+            .help(L("Image report"))
             .popover(isPresented: $shown, arrowEdge: .bottom) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Изображения: \(report.imagesFound), пересжато \(report.imagesRecompressed), уменьшено \(report.imagesDownsampled)")
+                    Text(L("Images: %ld, recompressed %ld, downsampled %ld", report.imagesFound, report.imagesRecompressed, report.imagesDownsampled))
                         .font(.headline)
                     if !report.skipped.isEmpty {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Оставлены без изменений:").font(.subheadline.weight(.semibold))
+                            Text(L("Left unchanged:")).font(.subheadline.weight(.semibold))
                             ForEach(report.skipped.sorted(by: { $0.value > $1.value }), id: \.key) { k, v in
-                                Text("\(v) × \(k)").font(.caption)
+                                Text(verbatim: "\(v) × \(k)").font(.caption)
                             }
                         }
                     }
@@ -544,7 +544,7 @@ struct ImageReportButton: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .frame(height: 260)
-                    Button("Скопировать отчёт") {
+                    Button(L("Copy report")) {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(report.imageLog.joined(separator: "\n"), forType: .string)
                     }

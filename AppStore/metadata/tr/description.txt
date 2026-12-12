@@ -1,0 +1,10 @@
+Fantastic PDF compressor, sayfaları resme dönüştürmeden PDF dosyalarını küçültür. Metin metin olarak kalır: seçebilir, kopyalayabilir ve arayabilirsiniz; fontlar ve vektör grafikler tam kalitesini korur.
+
+• Fotoğraflar ve taramalar, sayfadaki gerçek boyutlarına göre seçtiğiniz çözünürlüğe küçültülür ve JPEGli ile yeniden kodlanır — aynı kalitede normal JPEG’den %25–35 daha küçük.
+• Metin, fontlar ve vektör grafikler kayıpsız sıkıştırılır; kopyalar birleştirilir, gereksiz veriler kaldırılır.
+• 72’den 300 dpi’ye 5 hazır ayar ve elle çözünürlük ve kalite seçimi.
+• Gri tonlama modu ile kayıpsız JBIG2 ve CCITT G4 kullanan 1 bit siyah beyaz mod — taranan belgeler 5–20 kat küçülür.
+• Uzman modu: seçtiğiniz sayfaları veya görüntüleri değiştirmeden bırakın ve her sayfa için renk modunu ayarlayın.
+• Ada veya boyuta göre sıralamalı toplu işleme, her görüntü için ayrıntılı rapor, parola korumalı ve hasarlı PDF’ler.
+• Her şey Mac’inizde çevrimdışı çalışır. Dosyalarınız bilgisayarınızdan asla çıkmaz.
+• 16 dilde arayüz.

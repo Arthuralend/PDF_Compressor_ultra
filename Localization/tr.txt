@@ -1,0 +1,153 @@
+%@ · bekliyor
+%ld B
+%ld KB
+%ld dpi · kalite %%%ld
+%ld · görüntü: %ld
+1 bit
+1 bit kodlama hatası
+1 bit görüntü (metin taraması)
+Ekle…
+Tüm görüntüler → siyah beyaz 1 bit, 300 dpi, JBIG2 / CCITT G4 (metin taramaları 5–20 kat daha küçük). Fotoğraflar da siyah beyaz olur — fotoğraflı sayfalar için uzman modunda “Gri tonlama” veya “Renkli” seçin.
+Görüntü içeren tüm sayfalar
+İzin Ver
+Sayfalar analiz ediliyor…
+Artan (azalan için tıklayın)
+S/B (1 bit)
+S/B 1 bit
+S/B 1 bit: %ld
+JPEG olmayan CMYK (kayıpsız korunur)
+Vazgeç
+Seç
+PDF dosyalarını veya klasörleri seçin
+Sıkıştırılmayacak sayfaları ve görüntüleri seç
+Seç…
+Temizle
+Tümünü kaldır
+Sıkıştırılmaması için sayfadaki bir görüntüye tıklayın
+Değiştirmek için tıklayın
+Nesneler toplanıyor…
+Renkli
+Renk:
+Renkler değişmez.
+Sıkıştır
+Görüntüler ve akışlar sıkıştırılıyor: %ld / %ld
+Sıkıştırma düzeyi
+Gri tonlamaya dönüştürülüyor…
+Raporu kopyala
+PDF önizleme için açılamadı
+Dosya okunamadı: %@
+Dosya kaydedilemedi: %@
+Azalan (artan için tıklayın)
+Bu sayfadaki görüntüleri sıkıştırma
+Belge kataloğu eksik
+Bitti
+PDF dosyalarını veya klasörleri buraya sürükleyin
+Her dosyada bir “Sayfalar…” düğmesi olur: sayfaları işaretleyin veya olduğu gibi kalması gereken görüntülere tıklayın.
+Bu platformda şifreleme desteklenmiyor
+Parolayı girin…
+Her şey sıkıştırılıyor
+Dosya: %ld · %@
+Gri tonlama
+Görüntü kodeki
+Görüntü raporu
+Görüntüler, metin ve vektör grafikler gri olur. Görüntüler yaklaşık %20–35 küçülür.
+Görüntü: %ld, yeniden sıkıştırılan %ld, küçültülen %ld
+Seçilen klasöre
+JPEG (sistem)
+Gömülü saydamlığa sahip JPEG 2000
+JPEG kanal sayısı renk alanıyla eşleşmiyor
+JPEGli, Google’ın modern JPEG kodlayıcısıdır: aynı kalitede %25–35 daha küçük, her uygulamada açılır.
+JPEGli yerleşik değil — sistem JPEG kodlayıcısı kullanıldı
+JPEGli bu sürümde yerleşik değil — sistem JPEG kodlayıcısı kullanılıyor.
+Sıkıştırma — %@
+Değiştirilmeden bırakılanlar:
+Hafif
+Elle
+Uzman modu
+Orta
+Kopyalar birleştiriliyor…
+Ada göre
+Ad soneki:
+Orijinalin yanına
+“%@” klasörüne erişim yok — erişime izin verin veya kaydetmek için bir klasör seçin
+Klasör seçilmedi
+Belgede sayfa bulunamadı
+Standart olmayan PDF güvenlik işleyicileri desteklenmiyor
+Yalnızca metin ve vektör — kayıpsız sıkıştırılır
+Aç
+PDF Aç…
+En iyi
+En iyi güçlü
+Seçenekler
+Eklenme sırası
+Metni ve vektörleri koruyan PDF sıkıştırma
+Sayfa %ld / %ld
+Sayfalar (%ld)
+Yalnızca metin ve vektör grafik içeren sayfalar elektronik kalır ve kayıpsız sıkıştırılır. Karma sayfalarda yalnızca görüntüler küçültülür ve yeniden sıkıştırılır.
+Sayfalar…
+Parola
+Hazırlanıyor…
+Kalite
+PDF yapısı okunuyor…
+Düzenleyici verilerini ve sayfa küçük resimlerini kaldır
+Listeden kaldır
+Çözünürlük
+Sonuç doğrulanamadı — dosya değiştirilmedi
+Kaydetme
+Tasarrufa göre
+Finder’da göster
+Orijinali Finder’da göster
+Sonucu Finder’da göster
+Boyuta göre
+Sırala:
+Güçlü
+PDF dosyası hasarlı: belge kataloğu bulunamadı
+PDF dosyası hasarlı: nesne bulunamadı
+Sıkıştırılmış dosya parolasız kaydedilecek.
+Belge parola korumalı
+Dosya zaten en iyi durumda — orijinalin bir kopyası kaydedildi
+Dosya bir PDF değil
+Tüm sayfa “sıkıştırma” olarak işaretli
+Sıkıştırılmış dosyaları “%@” klasörüne kaydetmek için erişime izin verin (“İzin Ver”e tıklayın) veya başka bir klasör seçin. İzin hatırlanır.
+Desteklenmeyen PDF şifreleme sürümü (V=%ld)
+Sonuç doğrulanıyor…
+Dosya yazılıyor…
+Kendi çözünürlüğünüz ve kaliteniz
+ayarlardaki gibi (%@)
+renkli
+renk anahtarı maskesi (kayıpsız korunur)
+sıkıştırma hatası
+JPEG çözülemedi
+JPEG 2000 çözülemedi
+paket açılamadı
+hasarlı veri
+az renk (grafik, kayıpsız korunur)
+%@ biçimi (olduğu gibi korunur)
+gri
+yeniden sıkıştırılan görüntüler: %ld / %ld
+görüntü: %ld
+geçersiz boyut
+sıkıştırma
+kayıpsız
+kayıpsız (Flate)
+kayıpsız mod
+“sıkıştırma” olarak işaretli
+maske
+maske (kayıpsız korunur)
+görüntü yok — kayıpsız sıkıştırma
+standart olmayan Decode dizisi
+sayfalarda doğrudan çizilmiyor, zaten sıkıştırılmış
+sayfalarda bulunamadı
+küçültmeden sonra daha küçük değil
+veya seçmek için tıklayın
+kendi rengine sahip sayfalar: %ld
+sayfa: %ld
+palet
+çözünürlük zaten ≤ %ld dpi ve aynı derecede sıkıştırılmış
+düşürülen çözünürlük: %ld
+griye: %ld
+çok küçük
+değişmedi: %@
+sıkıştırılmamış
+desteklenmeyen renk alanı
+sıkıştırılacak

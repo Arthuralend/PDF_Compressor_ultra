@@ -23,7 +23,7 @@ public final class PDFDocumentModel {
     public init(data: [UInt8], password: String = "") throws {
         buf = data
         guard let header = PDFLexer.find(Array("%PDF-".utf8), in: buf, from: 0, to: min(buf.count, 1024)) else {
-            throw PDFError(.notAPDF, "Файл не является PDF")
+            throw PDFError(.notAPDF, L("The file is not a PDF"))
         }
         var v = ""
         var i = header + 5
@@ -53,7 +53,7 @@ public final class PDFDocumentModel {
         do {
             data = try Data(contentsOf: url, options: .mappedIfSafe)
         } catch {
-            throw PDFError(.io, "Не удалось прочитать файл: \(error.localizedDescription)")
+            throw PDFError(.io, L("Could not read the file: %@", error.localizedDescription))
         }
         try self.init(data: [UInt8](data), password: password)
     }
@@ -386,7 +386,7 @@ public final class PDFDocumentModel {
             }
             i += 1
         }
-        guard !table.isEmpty else { throw PDFError(.damaged, "Файл PDF повреждён: объекты не найдены") }
+        guard !table.isEmpty else { throw PDFError(.damaged, L("The PDF file is damaged: no objects found")) }
         xref = table
         cache.removeAll()
         // Find object streams and register their contents (non-overriding).
@@ -426,7 +426,7 @@ public final class PDFDocumentModel {
             }
         }
         guard resolveDict(trailer["Root"]) != nil else {
-            throw PDFError(.damaged, "Файл PDF повреждён: каталог документа не найден")
+            throw PDFError(.damaged, L("The PDF file is damaged: document catalog not found"))
         }
     }
 

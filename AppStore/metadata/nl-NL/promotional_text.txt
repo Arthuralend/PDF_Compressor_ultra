@@ -1,0 +1,1 @@
+Maak pdf’s veel kleiner: foto’s worden opnieuw gecodeerd met JPEGli, terwijl tekst en vectoren scherp en doorzoekbaar blijven. 1-bit JBIG2 voor scans. Werkt offline.

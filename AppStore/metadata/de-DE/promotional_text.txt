@@ -1,0 +1,1 @@
+Machen Sie PDFs viel kleiner: Fotos werden mit JPEGli neu kodiert, Text und Vektoren bleiben scharf und durchsuchbar. 1-Bit-JBIG2-Modus für Scans. Ganz offline.

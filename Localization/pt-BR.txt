@@ -1,0 +1,153 @@
+%@ · aguardando
+%ld B
+%ld KB
+%ld dpi · qualidade %ld%%
+%ld · imagens: %ld
+1 bit
+erro de codificação de 1 bit
+imagem de 1 bit (digitalização de texto)
+Adicionar…
+Todas as imagens → preto e branco de 1 bit, 300 dpi, JBIG2 / CCITT G4 (digitalizações de texto ficam de 5 a 20 vezes menores). Fotos também ficam em preto e branco — para páginas com fotos, escolha “Tons de cinza” ou “Cor” no modo avançado.
+Todas as páginas com imagens
+Permitir
+Analisando páginas…
+Crescente (clique para decrescente)
+P&B (1 bit)
+P&B 1 bit
+P&B 1 bit: %ld
+CMYK sem JPEG (mantido sem perdas)
+Cancelar
+Escolher
+Escolha arquivos PDF ou pastas
+Escolher páginas e imagens que não devem ser comprimidas
+Escolher…
+Limpar
+Desmarcar tudo
+Clique em uma imagem da página para não comprimi-la
+Clique para alternar
+Coletando objetos…
+Cor
+Cor:
+As cores não mudam.
+Comprimir
+Comprimindo imagens e fluxos: %ld de %ld
+Nível de compressão
+Convertendo para tons de cinza…
+Copiar relatório
+Não foi possível abrir o PDF para visualização
+Não foi possível ler o arquivo: %@
+Não foi possível salvar o arquivo: %@
+Decrescente (clique para crescente)
+Não comprimir as imagens desta página
+O catálogo do documento está ausente
+Concluído
+Arraste arquivos PDF ou pastas para cá
+Cada arquivo terá um botão “Páginas…”: marque páginas ou clique nas imagens que devem permanecer como estão.
+Criptografia não suportada nesta plataforma
+Digitar senha…
+Tudo é comprimido
+Arquivos: %ld · %@
+Tons de cinza
+Codec de imagem
+Relatório de imagens
+Imagens, texto e gráficos vetoriais ficam cinza. As imagens ficam cerca de 20–35% menores.
+Imagens: %ld, recomprimidas %ld, reduzidas %ld
+Na pasta escolhida
+JPEG (sistema)
+JPEG 2000 com transparência incorporada
+o número de canais do JPEG não corresponde ao espaço de cor
+O JPEGli é um codificador JPEG moderno do Google: 25–35% menor com a mesma qualidade e abre em qualquer app.
+O JPEGli não está integrado — foi usado o codificador JPEG do sistema
+O JPEGli não está integrado nesta versão — é usado o codificador JPEG do sistema.
+Não comprimir — %@
+Mantidas sem alterações:
+Leve
+Manual
+Modo avançado
+Média
+Mesclando duplicatas…
+Por nome
+Sufixo do nome:
+Ao lado do original
+Sem acesso à pasta “%@” — permita o acesso ou escolha uma pasta para salvar
+Nenhuma pasta selecionada
+Nenhuma página encontrada no documento
+Manipuladores de segurança PDF não padrão não são suportados
+Apenas texto e vetores — compressão sem perdas
+Abrir
+Abrir PDF…
+Ideal
+Ideal forte
+Opções
+Ordem de adição
+Compressão de PDF que preserva texto e vetores
+Página %ld de %ld
+Páginas (%ld)
+Páginas apenas com texto e gráficos vetoriais continuam eletrônicas e são comprimidas sem perdas. Em páginas mistas, apenas as imagens são reduzidas e recomprimidas.
+Páginas…
+Senha
+Preparando…
+Qualidade
+Lendo a estrutura do PDF…
+Remover dados de editores e miniaturas de páginas
+Remover da lista
+Resolução
+Falha na verificação do resultado — o arquivo não foi alterado
+Salvamento
+Por economia
+Mostrar no Finder
+Mostrar o original no Finder
+Mostrar o resultado no Finder
+Por tamanho
+Ordenar:
+Forte
+O arquivo PDF está danificado: catálogo do documento não encontrado
+O arquivo PDF está danificado: nenhum objeto encontrado
+O arquivo comprimido será salvo sem senha.
+O documento está protegido por senha
+O arquivo já está otimizado — uma cópia do original foi salva
+O arquivo não é um PDF
+A página inteira está marcada como “não comprimir”
+Para salvar arquivos comprimidos na pasta “%@”, permita o acesso (clique em “Permitir”) ou escolha outra pasta. A permissão é lembrada.
+Versão de criptografia PDF não suportada (V=%ld)
+Verificando o resultado…
+Gravando o arquivo…
+Resolução e qualidade personalizadas
+como nos ajustes (%@)
+cor
+máscara de cor (mantida sem perdas)
+erro de compressão
+não foi possível decodificar o JPEG
+não foi possível decodificar o JPEG 2000
+não foi possível descompactar
+dados danificados
+poucas cores (gráfico, mantido sem perdas)
+formato %@ (mantido como está)
+cinza
+imagens recomprimidas: %ld de %ld
+imagens: %ld
+tamanho inválido
+não comprimir
+sem perdas
+sem perdas (Flate)
+modo sem perdas
+marcada como “não comprimir”
+máscara
+máscara (mantida sem perdas)
+sem imagens — compressão sem perdas
+matriz Decode não padrão
+não desenhada diretamente nas páginas, já comprimida
+não encontrada nas páginas
+não ficou menor após a redução
+ou clique para escolher
+páginas com cor própria: %ld
+páginas: %ld
+paleta
+resolução já ≤ %ld dpi e compressão equivalente
+resolução reduzida: %ld
+em cinza: %ld
+pequena demais
+sem alterações: %@
+sem compressão
+espaço de cor não suportado
+será comprimida

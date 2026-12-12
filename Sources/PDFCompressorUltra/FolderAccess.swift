@@ -67,9 +67,8 @@ final class FolderAccess {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
-        panel.prompt = "Разрешить"
-        panel.message = "Чтобы сохранить сжатые файлы в папку «\(dir.lastPathComponent)», разрешите доступ к ней "
-            + "(нажмите «Разрешить») или выберите другую папку. Разрешение запоминается."
+        panel.prompt = L("Allow")
+        panel.message = L("To save compressed files to the folder “%@”, allow access to it (click “Allow”) or choose another folder. The permission is remembered.", dir.lastPathComponent)
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         remember(url)
         return canWrite(url) ? url : nil

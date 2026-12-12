@@ -1,0 +1,153 @@
+%@ · oczekuje
+%ld B
+%ld KB
+%ld dpi · jakość %ld%%
+%ld · obrazy: %ld
+1 bit
+błąd kodowania 1-bitowego
+obraz 1-bitowy (skan tekstu)
+Dodaj…
+Wszystkie obrazy → czarno-białe 1 bit, 300 dpi, JBIG2 / CCITT G4 (skany tekstu 5–20 razy mniejsze). Zdjęcia też staną się czarno-białe — dla stron ze zdjęciami wybierz w trybie zaawansowanym „Odcienie szarości” lub „Kolor”.
+Wszystkie strony z obrazami
+Zezwól
+Analiza stron…
+Rosnąco (kliknij, aby malejąco)
+Cz/b (1 bit)
+cz/b 1 bit
+cz/b 1 bit: %ld
+CMYK bez JPEG (zachowany bezstratnie)
+Anuluj
+Wybierz
+Wybierz pliki PDF lub foldery
+Wybieraj strony i obrazy, których nie kompresować
+Wybierz…
+Wyczyść
+Odznacz wszystko
+Kliknij obraz na stronie, aby go nie kompresować
+Kliknij, aby przełączyć
+Zbieranie obiektów…
+Kolor
+Kolor:
+Kolory się nie zmieniają.
+Kompresuj
+Kompresja obrazów i strumieni: %ld z %ld
+Poziom kompresji
+Konwersja do odcieni szarości…
+Kopiuj raport
+Nie udało się otworzyć PDF do podglądu
+Nie udało się odczytać pliku: %@
+Nie udało się zapisać pliku: %@
+Malejąco (kliknij, aby rosnąco)
+Nie kompresuj obrazów na tej stronie
+Brak katalogu dokumentu
+Gotowe
+Przeciągnij tutaj pliki PDF lub foldery
+Każdy plik otrzyma przycisk „Strony…”: zaznacz strony lub kliknij obrazy, które mają pozostać bez zmian.
+Szyfrowanie nie jest obsługiwane na tej platformie
+Wprowadź hasło…
+Wszystko jest kompresowane
+Pliki: %ld · %@
+Odcienie szarości
+Kodek obrazów
+Raport obrazów
+Obrazy, tekst i grafika wektorowa stają się szare. Obrazy są mniejsze o około 20–35%.
+Obrazy: %ld, ponownie skompresowane %ld, pomniejszone %ld
+Do wybranego folderu
+JPEG (systemowy)
+JPEG 2000 z osadzoną przezroczystością
+liczba kanałów JPEG nie pasuje do przestrzeni barw
+JPEGli to nowoczesny koder JPEG od Google: o 25–35% mniejszy przy tej samej jakości, otwiera się w każdej aplikacji.
+JPEGli nie jest wbudowany — użyto systemowego kodera JPEG
+JPEGli nie jest wbudowany w tę wersję — używany jest systemowy koder JPEG.
+Nie kompresuj — %@
+Pozostawione bez zmian:
+Lekka
+Ręcznie
+Tryb zaawansowany
+Średnia
+Scalanie duplikatów…
+Według nazwy
+Przyrostek nazwy:
+Obok oryginału
+Brak dostępu do folderu „%@” — zezwól na dostęp lub wybierz folder do zapisu
+Nie wybrano folderu
+W dokumencie nie znaleziono stron
+Niestandardowe moduły zabezpieczeń PDF nie są obsługiwane
+Tylko tekst i wektory — kompresja bezstratna
+Otwórz
+Otwórz PDF…
+Optymalna
+Optymalna silna
+Opcje
+Kolejność dodania
+Kompresja PDF z zachowaniem tekstu i wektorów
+Strona %ld z %ld
+Strony (%ld)
+Strony zawierające tylko tekst i grafikę wektorową pozostają elektroniczne i są kompresowane bezstratnie. Na stronach mieszanych pomniejszane i ponownie kompresowane są tylko obrazy.
+Strony…
+Hasło
+Przygotowywanie…
+Jakość
+Odczyt struktury PDF…
+Usuwaj dane edytorów i miniatury stron
+Usuń z listy
+Rozdzielczość
+Weryfikacja wyniku nie powiodła się — plik nie został zmieniony
+Zapis
+Według oszczędności
+Pokaż w Finderze
+Pokaż oryginał w Finderze
+Pokaż wynik w Finderze
+Według rozmiaru
+Sortuj:
+Silna
+Plik PDF jest uszkodzony: nie znaleziono katalogu dokumentu
+Plik PDF jest uszkodzony: nie znaleziono obiektów
+Skompresowany plik zostanie zapisany bez hasła.
+Dokument jest chroniony hasłem
+Plik jest już optymalny — zapisano kopię oryginału
+Plik nie jest plikiem PDF
+Cała strona jest oznaczona jako „nie kompresuj”
+Aby zapisać skompresowane pliki w folderze „%@”, zezwól na dostęp (kliknij „Zezwól”) lub wybierz inny folder. Zgoda zostanie zapamiętana.
+Nieobsługiwana wersja szyfrowania PDF (V=%ld)
+Weryfikacja wyniku…
+Zapisywanie pliku…
+Własna rozdzielczość i jakość
+jak w ustawieniach (%@)
+kolor
+maska koloru (zachowana bezstratnie)
+błąd kompresji
+nie udało się zdekodować JPEG
+nie udało się zdekodować JPEG 2000
+nie udało się rozpakować
+uszkodzone dane
+mało kolorów (grafika, zachowana bezstratnie)
+format %@ (zachowany bez zmian)
+szary
+ponownie skompresowane obrazy: %ld z %ld
+obrazy: %ld
+nieprawidłowy rozmiar
+nie kompresuj
+bezstratnie
+bezstratnie (Flate)
+tryb bezstratny
+oznaczone „nie kompresuj”
+maska
+maska (zachowana bezstratnie)
+brak obrazów — kompresja bezstratna
+niestandardowa tablica Decode
+nie rysowany bezpośrednio na stronach, już skompresowany
+nie znaleziono na stronach
+nie jest mniejszy po pomniejszeniu
+lub kliknij, aby wybrać
+strony z własnym kolorem: %ld
+strony: %ld
+paleta
+rozdzielczość już ≤ %ld dpi i kompresja równie dobra
+zmniejszona rozdzielczość: %ld
+do szarości: %ld
+za mały
+bez zmian: %@
+bez kompresji
+nieobsługiwana przestrzeń barw
+zostanie skompresowany

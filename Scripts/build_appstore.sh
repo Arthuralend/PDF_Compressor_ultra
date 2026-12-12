@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Mac App Store package: sandboxed "PDF Compressor Ultra.app" in a
+# Builds the Mac App Store package: sandboxed "Fantastic PDF compressor.app" in a
 # signed installer .pkg, ready for upload to App Store Connect.
 #
 # Environment:
@@ -18,7 +18,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-APP_NAME="PDF Compressor Ultra"
+APP_NAME="Fantastic PDF compressor"
 BUNDLE_ID="${BUNDLE_ID:-com.arthuralend.pdfcompressorultra}"
 VERSION="${VERSION:-1.0.0}"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
@@ -38,6 +38,8 @@ rm -rf "$OUT"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/PDFCompressorUltra" "$APP/Contents/MacOS/PDFCompressorUltra"
 cp Resources/Credits.rtf "$APP/Contents/Resources/"
+python3 Scripts/gen_localization.py >/dev/null
+cp -R Resources/Localization/*.lproj "$APP/Contents/Resources/"
 
 # Icon: asset catalog (required by the App Store) + .icns
 xcrun actool Resources/Assets.xcassets --compile "$APP/Contents/Resources" \
@@ -59,12 +61,13 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$BUILD_NUMBER</string>
-  <key>CFBundleDevelopmentRegion</key><string>ru</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string><string>hy</string><string>uk</string><string>de</string><string>fr</string><string>es</string><string>it</string><string>pt-BR</string><string>nl</string><string>pl</string><string>tr</string><string>zh-Hans</string><string>ja</string><string>ko</string><string>ar</string></array>
   <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
   <key>ITSAppUsesNonExemptEncryption</key><false/>
-  <key>NSHumanReadableCopyright</key><string>© $(date +%Y) PDF Compressor Ultra</string>
+  <key>NSHumanReadableCopyright</key><string>© $(date +%Y) Fantastic PDF compressor</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>CFBundleDocumentTypes</key>
@@ -92,12 +95,12 @@ import sys; print(open("Resources/AppStore.entitlements.template").read().replac
 PY
   codesign --force --timestamp --sign "$APP_IDENTITY" --entitlements "$ENT" "$APP"
   codesign --verify --strict --verbose=2 "$APP"
-  productbuild --component "$APP" /Applications --sign "$INSTALLER_IDENTITY" "$OUT/PDF-Compressor-Ultra-$VERSION-$BUILD_NUMBER.pkg"
+  productbuild --component "$APP" /Applications --sign "$INSTALLER_IDENTITY" "$OUT/Fantastic-PDF-compressor-$VERSION-$BUILD_NUMBER.pkg"
 else
   echo "⚠️  APP_IDENTITY не задан — тестовая сборка (ad-hoc подпись, песочница включена)"
   sed 's/__IDENTIFIERS__//' Resources/AppStore.entitlements.template > "$ENT"
   codesign --force --sign - --entitlements "$ENT" "$APP"
-  productbuild --component "$APP" /Applications "$OUT/PDF-Compressor-Ultra-$VERSION-$BUILD_NUMBER-unsigned.pkg"
+  productbuild --component "$APP" /Applications "$OUT/Fantastic-PDF-compressor-$VERSION-$BUILD_NUMBER-unsigned.pkg"
 fi
 codesign -d --entitlements :- "$APP" 2>/dev/null | grep -q "com.apple.security.app-sandbox" \
   || { echo "sandbox entitlement missing" >&2; exit 1; }

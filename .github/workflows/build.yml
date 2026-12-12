@@ -29,6 +29,15 @@ jobs:
       - name: Build app
         run: ./Scripts/build_app.sh
 
+      - name: Check app bundle (name, 16 languages)
+        run: |
+          APP="dist/Fantastic PDF compressor.app"
+          test -d "$APP"
+          N=$(ls -d "$APP"/Contents/Resources/*.lproj | wc -l | tr -d ' ')
+          echo "localizations: $N"; test "$N" -ge 16
+          plutil -extract CFBundleDisplayName raw "$APP/Contents/Info.plist"
+          plutil -lint "$APP"/Contents/Resources/*.lproj/Localizable.strings
+
       - name: Build App Store variant (sandboxed, test signature)
         run: ./Scripts/build_appstore.sh
 
@@ -49,7 +58,7 @@ jobs:
           gh release delete latest-build --yes --cleanup-tag || true
           gh release create latest-build dist/*.dmg dist/*.zip \
             --target "$GITHUB_SHA" --prerelease \
-            --title "PDF Compressor Ultra — последняя сборка" \
+            --title "Fantastic PDF compressor — последняя сборка" \
             --notes "Сборка для Apple Silicon (M1/M2/M3/M4), коммит $GITHUB_SHA. Первый запуск: правый клик → Открыть." \
             --latest=false
 
@@ -57,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: PDF-Compressor-Ultra-arm64
+          name: Fantastic-PDF-compressor-arm64
           path: |
             dist/*.dmg
             dist/*.zip
@@ -79,6 +88,9 @@ jobs:
           key: jpegli-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Scripts/build_jpegli.sh') }}
       - name: Build jpegli
         run: ./Scripts/build_jpegli.sh
+      - name: Check translations
+        run: python3 Scripts/gen_localization.py --check
+
       - name: Build CLI
         run: swift build -c release --product pdfcu
       - name: Test dependencies

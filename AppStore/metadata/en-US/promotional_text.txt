@@ -1,0 +1,1 @@
+Make PDFs much smaller: photos are re-encoded with JPEGli, while text and vectors stay sharp and searchable. 1-bit JBIG2 mode for scans. Works offline.

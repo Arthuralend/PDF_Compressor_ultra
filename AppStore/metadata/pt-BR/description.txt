@@ -1,0 +1,10 @@
+O Fantastic PDF compressor reduz o tamanho de arquivos PDF sem transformar as páginas em imagens. O texto continua sendo texto: você ainda pode selecioná-lo, copiá-lo e pesquisá-lo, e as fontes e os gráficos vetoriais mantêm a qualidade total.
+
+• Fotos e digitalizações são reduzidas à resolução escolhida, de acordo com o tamanho real na página, e recodificadas com JPEGli — 25–35% menores que um JPEG comum com a mesma qualidade.
+• Texto, fontes e gráficos vetoriais são comprimidos sem perdas; duplicatas são mescladas e dados desnecessários removidos.
+• 5 predefinições de 72 a 300 dpi, além de resolução e qualidade manuais.
+• Modo tons de cinza e modo preto e branco de 1 bit com JBIG2 sem perdas e CCITT G4 — documentos digitalizados ficam de 5 a 20 vezes menores.
+• Modo avançado: mantenha intactas as páginas ou imagens escolhidas e defina o modo de cor de cada página.
+• Processamento em lote com ordenação por nome ou tamanho, relatório detalhado de cada imagem, PDFs protegidos por senha e danificados.
+• Tudo funciona offline no seu Mac. Seus arquivos nunca saem do computador.
+• Interface em 16 idiomas.

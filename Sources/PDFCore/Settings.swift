@@ -10,9 +10,9 @@ public enum ColorMode: String, CaseIterable, Identifiable, Sendable, Codable {
 
     public var title: String {
         switch self {
-        case .color: return "Цвет"
-        case .grayscale: return "Оттенки серого"
-        case .bilevel: return "Ч/б (1 бит)"
+        case .color: return L("Color")
+        case .grayscale: return L("Grayscale")
+        case .bilevel: return L("B&W (1-bit)")
         }
     }
 }
@@ -29,12 +29,12 @@ public enum CompressionPreset: String, CaseIterable, Identifiable, Sendable, Cod
 
     public var title: String {
         switch self {
-        case .strong: return "Сильное сжатие"
-        case .optimalStrong: return "Оптимальное сильное"
-        case .optimal: return "Оптимальное"
-        case .medium: return "Среднее сжатие"
-        case .light: return "Лёгкое сжатие"
-        case .manual: return "Ручной выбор"
+        case .strong: return L("Strong")
+        case .optimalStrong: return L("Optimal strong")
+        case .optimal: return L("Optimal")
+        case .medium: return L("Medium")
+        case .light: return L("Light")
+        case .manual: return L("Manual")
         }
     }
 
